@@ -1505,3 +1505,15 @@
 /blog/irdai-bima-bharosa-complaint-filing-2026 /blog/how-to-file-complaint-irdai-igms-portal-2026/ 301
 /blog/irdai-grievance-process /blog/irdai-grievance-process-complaint-guide-2026/ 301
 /blog/lic-policy-revival-guide /blog/lic-policy-revival-after-5-years-guide-2026/ 301
+
+# --- Old /locations/STATE/CITY[/SERVICE] hierarchy (2026-11-17) -------------
+# The previous site used a state/city/service URL hierarchy and top-level
+# language prefixes (/hi/...). The current build uses flat /locations/<city>/
+# and puts translations under /blog/<lang>/. Only URLs whose city still exists
+# are redirected; the rest have no destination and are left to 404.
+/hi/locations/karnataka/gulbarga/lic-agent /locations/gulbarga/ 301
+/hi/locations/karnataka/raichur/lic-agent /locations/raichur/ 301
+/locations/karnataka/bijapur/lic-agent /locations/bijapur/ 301
+/locations/karnataka/raichur/lic-agent /locations/raichur/ 301
+/locations/karnataka/tumkur/cyber-insurance /locations/tumkur/ 301
+/locations/karnataka/tumkur/lic-agent /locations/tumkur/ 301
