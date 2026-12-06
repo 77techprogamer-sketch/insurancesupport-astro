@@ -26,11 +26,20 @@ const seniorFocus = city.senior_focus;
 const branchDets = city.branch_dets;
 const localFaqs = city.local_faqs;
 
+const isBangaloreArea = city.slug.startsWith('bangalore-');
+const areaShortName = cityName.split(',')[0];
+const pageTitle = isBangaloreArea
+  ? `Insurance Advisor in ${areaShortName}, Bangalore | Health, Term, LIC & Claim Help`
+  : `Insurance Advisor in ${cityName}, ${stateName} – Plans, Claims & Free Review | Hari Kotian`;
+const pageKeywords = isBangaloreArea
+  ? `insurance advisor ${areaShortName} bangalore, term insurance advisor bangalore, LIC advisor bangalore, insurance claim help ${areaShortName}`
+  : `insurance advisor ${cityName}, ${cityName} insurance agent, insurance claim help ${cityName}, buy insurance ${cityName}, LIC agent ${cityName}, health insurance ${cityName}, insurance agent in ${stateName}`;
+
 const pageUrl = `https://insurancesupport.online/locations/${city.slug}/`;
 const phoneFormatted = phone.replace(/\s/g, '');
 ---
 
-<BaseLayout title={`Insurance Advisor in ${cityName}, ${stateName} – Plans, Claims & Free Review | Hari Kotian`} description={description} keywords={`insurance advisor ${cityName}, ${cityName} insurance agent, insurance claim help ${cityName}, buy insurance ${cityName}, LIC agent ${cityName}, health insurance ${cityName}, insurance agent in ${stateName}`} skipGlobalLocationSchema={true} skipGlobalOrgSchema={true}>
+<BaseLayout title={pageTitle} description={description} keywords={pageKeywords} skipGlobalLocationSchema={true} skipGlobalOrgSchema={true}>
   <BreadcrumbJsonLd items={[
     { label: 'Home', url: 'https://insurancesupport.online' },
     { label: 'Locations', url: 'https://insurancesupport.online/locations' },
@@ -306,7 +315,7 @@ const phoneFormatted = phone.replace(/\s/g, '');
             frameborder="0"
             style="border:0; position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
             referrerpolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKopNGg0&q=${encodeURIComponent(`${cityName}, ${stateName}, India`)}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(`${cityName}, ${stateName}, India`)}&output=embed`}
             allowfullscreen
             aria-label={`Map of ${cityName}, ${stateName}`}
             loading="lazy"

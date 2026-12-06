@@ -6,7 +6,13 @@ import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
 import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
 
 export async function getStaticPaths() {
-  return AREAS.map(a => ({ params: { area: a.slug } }))
+  const LOCATION_OVERLAP_SLUGS = new Set([
+    'koramangala', 'indiranagar', 'jayanagar', 'whitefield', 'hsr-layout',
+    'marathahalli', 'j-p-nagar', 'bellandur', 'yelahanka', 'hebbal',
+    'electronic-city', 'bannerghatta',
+  ]);
+  // Areas with a richer /locations/bangalore-<area>/ page redirect there (see public/_redirects)
+  return AREAS.filter(a => !LOCATION_OVERLAP_SLUGS.has(a.slug)).map(a => ({ params: { area: a.slug } }))
 }
 
 const area = AREAS.find(a => a.slug === Astro.params.area);
@@ -57,9 +63,9 @@ const localFaqs = detail?.localFaqs || [];
 ---
 
 <BaseLayout
-  title={`Insurance Advisor in ${area.name}, Bangalore — Block-Level Guidance | Insurance Support`}
-  description={`IRDAI-certified insurance advisor serving ${area.name}, Bangalore. Hari Kotian provides block-level insurance guidance — health cover at nearby hospitals, term plans for IT professionals, LIC claim processing, and motor insurance for local residents. Free consultation.`}
-  noIndex={false}
+  title={area.slug.startsWith('bengaluru-') ? `Insurance Advisor in ${area.name} — Block-Level Guidance | Insurance Support` : `Insurance Advisor in ${area.name}, Bangalore — Block-Level Guidance | Insurance Support`}
+  description={area.slug.startsWith('bengaluru-') ? `IRDAI-certified insurance advisor serving ${area.name}. Hari Kotian provides block-level insurance guidance — health cover at nearby hospitals, term plans for IT professionals, LIC claim processing, and motor insurance for local residents. Free consultation.` : `IRDAI-certified insurance advisor serving ${area.name}, Bangalore. Hari Kotian provides block-level insurance guidance — health cover at nearby hospitals, term plans for IT professionals, LIC claim processing, and motor insurance for local residents. Free consultation.`}
+  noIndexFollow={!detail && !area.slug.startsWith('bengaluru-')}
   pageType="location"
 >
   <BreadcrumbJsonLd items={[

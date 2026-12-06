@@ -1481,3 +1481,18 @@
 /blog/ta-:slug/ /blog/:slug/ 301
 /blog/te-:slug /blog/:slug/ 301
 /blog/te-:slug/ /blog/:slug/ 301
+
+# Bangalore /cities/ areas consolidated into richer /locations/ pages (2026-12)
+/cities/koramangala /locations/bangalore-koramangala/ 301
+/cities/indiranagar /locations/bangalore-indiranagar/ 301
+/cities/jayanagar /locations/bangalore-jayanagar/ 301
+/cities/whitefield /locations/bangalore-whitefield/ 301
+/cities/hsr-layout /locations/bangalore-hsr-layout/ 301
+/cities/marathahalli /locations/bangalore-marathahalli/ 301
+/cities/j-p-nagar /locations/bangalore-jp-nagar/ 301
+/cities/jp-nagar /locations/bangalore-jp-nagar/ 301
+/cities/bellandur /locations/bangalore-bellandur/ 301
+/cities/yelahanka /locations/bangalore-yelahanka/ 301
+/cities/hebbal /locations/bangalore-hebbal/ 301
+/cities/electronic-city /locations/bangalore-electronic-city/ 301
+/cities/bannerghatta /locations/bangalore-bannerghatta/ 301
