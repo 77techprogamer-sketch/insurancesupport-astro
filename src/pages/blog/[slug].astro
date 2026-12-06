@@ -110,7 +110,12 @@ renderer.heading = function({ text, depth }) {
     3: 'text-xl font-bold text-slate-900 mt-8 mb-3',
     4: 'text-lg font-bold text-slate-900 mt-6 mb-2',
   };
-  return `<h${depth} class="${cls[depth] || cls[4]}">${text}</h${depth}>`;
+  const cleanText = text
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1');
+  return `<h${depth} class="${cls[depth] || cls[4]}">${cleanText}</h${depth}>`;
 };
 
 // Lists
@@ -203,7 +208,7 @@ const isClaimIntent = claimIntentSlugs.has(post.slug) || /claim|rejection|reject
 const canonical = `https://insurancesupport.online/blog/${post.slug}/`;
 
 // Find which languages have translations for this post
-const translatedPosts = posts.filter(p => p.translatedFrom === post.slug);
+const translatedPosts = posts.filter(p => p.translatedFrom === post.slug && (p as any).uniqueLocalized);
 const availableLanguages = new Set(translatedPosts.map(p => p.lang).filter(Boolean));
 ---
 

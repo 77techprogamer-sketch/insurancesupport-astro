@@ -26,6 +26,7 @@ export interface Props {
   description?: string;
   ogImage?: string;
   noIndex?: boolean;
+  noIndexFollow?: boolean;
   keywords?: string;
   canonical?: string;
   dateModified?: string;
@@ -48,6 +49,7 @@ const pageMetaPosition = Astro.props.geoPosition || '13.0159;77.5522';
 const pageDescription = Astro.props.description || 'Insurance Support by Hari Kotian provides insurance guidance and claim assistance from Bengaluru.';
 const pageOgImage = Astro.props.ogImage || 'https://insurancesupport.online/og-image.png';
 const pageNoIndex = Astro.props.noIndex || false;
+const pageNoIndexFollow = Astro.props.noIndexFollow || false;
 const pageCanonical = Astro.props.canonical || Astro.url.href;
 const pageDateModified = Astro.props.dateModified;
 const pageKeywords = Astro.props.keywords;
@@ -302,7 +304,7 @@ const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
     <meta name="author" content="Hari Kotian" />
-    <meta name="robots" content={pageNoIndex ? "noindex, nofollow" : "index, follow"} />
+    <meta name="robots" content={pageNoIndex ? "noindex, nofollow" : pageNoIndexFollow ? "noindex, follow" : "index, follow"} />
     <link rel="canonical" href={pageCanonical} />
     <link rel="author" href="https://insurancesupport.online/about/" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
