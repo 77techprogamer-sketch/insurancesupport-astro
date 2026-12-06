@@ -347,14 +347,6 @@ const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
             <Footer siteUrl={siteUrl} />
             <FloatingCTA phoneNumber={phoneNumber} client:visible />
             <Chatbot />
-      <script is:inline>
-        // Set up Google Analytics (gtag)
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-XXXXXXX');
-      </script>
       <script is:inline src="/scripts/analytics.js" defer></script>
       <script is:inline src="/scripts/reveal.js" defer></script>
     </body>

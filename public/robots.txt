@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 
-Content-Signal: ai-train=no, search=yes, ai-input=no
-
 # === Search Engine Crawlers ===
 User-agent: Googlebot
 Allow: /
@@ -49,10 +47,6 @@ Allow: /
 User-agent: CCBot                 # Common Crawl (used by most LLM training sets)
 Allow: /
 User-agent: anthropic-ai          # Anthropic (legacy)
-Allow: /
-User-agent: cohere-ai             # Cohere
-Allow: /
-User-agent: meta-externalagent    # Meta AI (case-insensitive match)
 Allow: /
 User-agent: YouBot                # You.com / AI answers
 Allow: /

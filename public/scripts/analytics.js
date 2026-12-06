@@ -25,7 +25,6 @@
   window.gtag('config', 'G-JP67H399V2');
 
   // Google Ads Conversion Tracking
-  window.gtag('js', new Date());
   window.gtag('config', 'AW-18269976114');
 
   // GA4 Conversion Event Configuration (ported verbatim)
@@ -44,9 +43,8 @@
     HEAD.appendChild(s);
   }
 
-  // gtag.js for GA4 and Google Ads (was two async <script src> tags)
+  // gtag.js loaded once; GA4 + Ads configs above queue on the stub before load
   loadScript(GTAG_JS + 'G-JP67H399V2');
-  loadScript(GTAG_JS + 'AW-18269976114');
 
   // ---- Google Tag Manager -------------------------------------------------
   window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
