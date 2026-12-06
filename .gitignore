@@ -42,3 +42,6 @@ rag-backend/.tmp/
 # Scratch / junk
 nul
 WORKSPACE_ROOT/
+*.bak
+*.bak[0-9]*
+*.orig
