@@ -141,6 +141,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </select>
               </div>
 
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="contact-insurer" class="block text-sm font-medium text-slate-200 mb-2">Insurance Company</label>
+                  <input type="text" id="contact-insurer" name="insurer" class="w-full px-4 py-3.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all" placeholder="e.g., LIC, Star Health, HDFC ERGO" />
+                </div>
+                <div>
+                  <label for="contact-amount" class="block text-sm font-medium text-slate-200 mb-2">Claim Amount</label>
+                  <select id="contact-amount" name="amountBand" class="w-full px-4 py-3.5 bg-slate-800 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all">
+                    <option value="">Select a range</option>
+                    <option>Under ₹50,000</option>
+                    <option>₹50,000 – ₹2 lakh</option>
+                    <option>₹2 lakh – ₹10 lakh</option>
+                    <option>Above ₹10 lakh</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+              </div>
+
               <div>
                 <label for="contact-message" class="block text-sm font-medium text-slate-200 mb-2">How can we help you? *</label>
                 <textarea id="contact-message" name="message" rows="4" required class="w-full px-4 py-3.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-all" placeholder="Describe your requirement or question in detail..."></textarea>
@@ -153,6 +171,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
               <div id="formSuccess" class="hidden p-4 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-emerald-300 text-center font-medium">
                 Thank you! Your message has been sent. Hari Kotian will contact you shortly.
+                <div class="mt-3">
+                  <a id="contact-wa-confirm" href="https://wa.me/919986634506?text=Hi%20Hari%2C%20I%20just%20submitted%20the%20contact%20form%20on%20insurancesupport.online." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl text-sm transition-colors">Confirm on WhatsApp</a>
+                </div>
               </div>
               <div id="formError" class="hidden p-4 bg-red-500/20 border border-red-500/40 rounded-xl text-red-300 text-center font-medium"></div>
             </form>
@@ -180,11 +201,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const res = await fetch('/contact-submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: data.name, phone: data.phone, email: data.email || '', category: data.category || '', message: data.message })
+          body: JSON.stringify({ name: data.name, phone: data.phone, email: data.email || '', category: data.category || '', insurer: data.insurer || '', amountBand: data.amountBand || '', message: data.message })
         });
         const json = await res.json();
         if (!res.ok || !json.success) throw new Error(json.error || 'Submission failed');
-        if (successDiv) { successDiv.classList.remove('hidden'); setTimeout(() => successDiv.classList.add('hidden'), 6000); }
+        if (successDiv) { successDiv.classList.remove('hidden'); setTimeout(() => successDiv.classList.add('hidden'), 15000); }
+        const waBtn = document.getElementById('contact-wa-confirm');
+        if (waBtn) {
+          const summary = ['Hi Hari, I just submitted the contact form on insurancesupport.online.','Name: ' + (data.name || ''),'Category: ' + (data.category || ''),data.insurer ? 'Insurer: ' + data.insurer : '',data.amountBand ? 'Claim amount: ' + data.amountBand : '',data.message ? 'Details: ' + data.message : ''].filter(Boolean).join('\n');
+          waBtn.href = 'https://wa.me/919986634506?text=' + encodeURIComponent(summary);
+        }
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'generate_lead', { method: 'contact_form' });
+        }
         // Google Ads Conversion Event
         if (typeof gtag !== 'undefined') {
           gtag('event', 'conversion', {'send_to': 'AW-18269976114/6yFgCKyx8uQcELLs5odE'});

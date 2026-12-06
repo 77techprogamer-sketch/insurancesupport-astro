@@ -135,6 +135,24 @@ import TrustStrip from '../components/TrustStrip';
             </div>
           </div>
 
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="quote-insurer" class="block text-sm font-semibold text-slate-300 mb-2">Insurance Company (optional)</label>
+              <input type="text" id="quote-insurer" name="insurer" class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" placeholder="e.g., LIC, Star Health, HDFC ERGO" />
+            </div>
+            <div>
+              <label for="quote-amount" class="block text-sm font-semibold text-slate-300 mb-2">Claim Amount (optional)</label>
+              <select id="quote-amount" name="amountBand" class="w-full px-4 py-3 rounded-xl bg-slate-800/80 border border-white/10 text-white focus:border-emerald-400 focus:outline-none">
+                <option value="">Select a range</option>
+                <option>Under ₹50,000</option>
+                <option>₹50,000 – ₹2 lakh</option>
+                <option>₹2 lakh – ₹10 lakh</option>
+                <option>Above ₹10 lakh</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+
           <!-- DPDP Act 2023 Consent Checkbox -->
           <fieldset class="pt-2">
             <div class="flex items-start gap-3">
@@ -158,10 +176,15 @@ import TrustStrip from '../components/TrustStrip';
         <div id="quote-success" class="hidden text-center py-10">
           <div class="text-5xl mb-4">✅</div>
           <h3 class="text-2xl font-bold text-white mb-3">Thank You!</h3>
-          <p class="text-slate-300 mb-6">Your request has been received. Insurance Support or an advisor will contact you about your insurance need.</p>
-          <a href="tel:+919986634506" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold rounded-xl text-lg hover:scale-[1.02] transition-all">
-            Or Call Now: +91-9986634506
-          </a>
+          <p class="text-slate-300 mb-6">Your request has been received. Hari Kotian will call you back on the number you shared. Prefer to reach out right now?</p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="tel:+919986634506" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold rounded-xl text-lg hover:scale-[1.02] transition-all">
+              Call Now: +91-9986634506
+            </a>
+            <a id="quote-whatsapp" href="https://wa.me/919986634506?text=Hi%20Hari%2C%20I%20just%20requested%20a%20callback%20on%20insurancesupport.online." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl text-lg hover:scale-[1.02] transition-all">
+              Confirm on WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
@@ -199,20 +222,42 @@ import TrustStrip from '../components/TrustStrip';
 
     try {
       const values = new FormData(form);
+      const category = (values.get('category') || '').toString();
+      const insurer = (values.get('insurer') || '').toString().trim();
+      const amountBand = (values.get('amountBand') || '').toString().trim();
+      const message = 'Consultation request: ' + category
+        + (insurer ? ' | Insurer: ' + insurer : '')
+        + (amountBand ? ' | Claim amount: ' + amountBand : '');
       const response = await fetch('/contact-submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: values.get('name'),
           phone: values.get('phone'),
-          category: values.get('category'),
-          message: `Consultation request: ${values.get('category')}`,
+          category,
+          insurer,
+          amountBand,
+          message,
         }),
       });
       const result = await response.json();
       if (!response.ok || !result.success) {
         throw new Error(result.error || 'We could not send your request. Please try again or call us directly.');
       }
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { method: 'get_started_form' });
+      }
+
+      const summary = [
+        'Hi Hari, I just requested a callback on insurancesupport.online.',
+        'Name: ' + (values.get('name') || ''),
+        'Need: ' + category,
+        insurer ? 'Insurer: ' + insurer : '',
+        amountBand ? 'Claim amount: ' + amountBand : '',
+      ].filter(Boolean).join('\n');
+      const waBtn = document.getElementById('quote-whatsapp');
+      if (waBtn) waBtn.href = 'https://wa.me/919986634506?text=' + encodeURIComponent(summary);
 
       form.classList.add('hidden');
       document.getElementById('quote-success').classList.remove('hidden');

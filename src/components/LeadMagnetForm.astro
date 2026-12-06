@@ -14,7 +14,7 @@ const { fields, ctaText, magnetSlug, thankYouMessage, downloadUrl = '', variant 
 const fieldLabels: Record<string, { label: string; type: string; placeholder: string; required: boolean; options?: string[] }> = {
   name: { label: 'Full Name', type: 'text', placeholder: 'Your name', required: true },
   email: { label: 'Email Address', type: 'email', placeholder: 'you@example.com', required: true },
-  phone: { label: 'Phone / WhatsApp Number (optional)', type: 'tel', placeholder: '+91 99866 34506', required: false },
+  phone: { label: 'Phone / WhatsApp Number', type: 'tel', placeholder: '+91 99866 34506', required: true },
   insurer: {
     label: 'Insurance Company',
     type: 'select',

@@ -6,6 +6,8 @@ interface ContactData {
   phone: string;
   email?: string;
   category?: string;
+  insurer?: string;
+  amountBand?: string;
   message: string;
 }
 
@@ -83,6 +85,8 @@ export async function onRequestPost(context: any) {
     phone: cleanedPhone,
     raw_phone: data.phone.trim(),
     category: data.category || null,
+    insurer: data.insurer ? data.insurer.toString().trim() : null,
+    amountBand: data.amountBand ? data.amountBand.toString().trim() : null,
     message: data.message.trim(),
     ip,
     userAgent: request.headers.get('User-Agent') || 'unknown',

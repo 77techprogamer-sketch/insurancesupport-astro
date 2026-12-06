@@ -77,7 +77,7 @@ export async function onRequestPost(context: any) {
   }
 
   // Validate required fields
-  const requiredFields = ['magnetSlug', 'name', 'email'];
+  const requiredFields = ['magnetSlug', 'name', 'email', 'phone'];
   for (const field of requiredFields) {
     if (!data[field] || !data[field].toString().trim()) {
       return new Response(JSON.stringify({ error: `Missing required field: ${field}` }), {
@@ -162,10 +162,11 @@ export async function onRequestPost(context: any) {
   if (env?.LEADS_DB) {
     try {
       await env.LEADS_DB.prepare(`
-        INSERT INTO leads (id, magnet_slug, name, email, phone, ip, user_agent, referer, data, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO leads (id, type, magnet_slug, name, email, phone, ip, user_agent, referer, data, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).bind(
         leadRecord.id,
+        'lead_magnet',
         leadRecord.magnetSlug,
         leadRecord.name,
         leadRecord.email,
