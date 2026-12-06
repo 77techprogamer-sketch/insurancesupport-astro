@@ -28,13 +28,13 @@
   --color-text-muted: #94a3b8;
   --color-text-inverse: #ffffff;
 
-  /* Brand colors — Trust Blue + Emerald */
-  --color-primary: #1e40af;       /* Deep trust blue */
-  --color-primary-light: #3b82f6;
-  --color-primary-bg: #eff6ff;
-  --color-primary-border: #bfdbfe;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-active: #1e3a8a;
+  /* Brand colors — Deep Navy + Emerald (new-business first) */
+  --color-primary: #0f2a52;       /* Deep navy trust */
+  --color-primary-light: #2563eb;
+  --color-primary-bg: #eaf2f8;
+  --color-primary-border: #c3d5e8;
+  --color-primary-hover: #163a6b;
+  --color-primary-active: #0a1f3d;
 
   --color-accent: #10b981;        /* Emerald for success/CTAs */
   --color-accent-light: #34d399;
@@ -51,10 +51,10 @@
   --color-error-border: #fecaca;
 
   /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #10b981 100%);
-  --gradient-hero-alt: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #059669 100%);
+  --gradient-hero: linear-gradient(135deg, #0b2447 0%, #0f4c5c 55%, #047857 100%);
+  --gradient-hero-alt: linear-gradient(135deg, #081a33 0%, #0f2a52 55%, #065f46 100%);
   --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  --gradient-primary: linear-gradient(135deg, #1e40af, #3b82f6);
+  --gradient-primary: linear-gradient(135deg, #0f2a52 0%, #047857 100%);
   --gradient-accent: linear-gradient(135deg, #10b981, #059669);
   --gradient-trust: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
 
@@ -63,7 +63,7 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-glow-primary: 0 0 24px rgb(30 64 175 / 0.25);
+  --shadow-glow-primary: 0 0 24px rgb(15 42 82 / 0.28);
   --shadow-glow-accent: 0 0 24px rgb(16 185 129 / 0.25);
 
   /* Radius */

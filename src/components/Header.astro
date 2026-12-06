@@ -4,11 +4,10 @@ const currentYear = new Date().getFullYear();
 import Icon from '../components/icons/Icon.astro';
 
 const navItems = [
-  { label: 'Insurance Support Hub', href: '/insurance-support/', icon: 'shield-check' },
-  { label: 'Services', href: '/services', icon: 'briefcase' },
+  { label: 'New Policies', href: '/services', icon: 'briefcase' },
+  { label: 'Claim Support', href: '/claim-recovery', icon: 'shield-check' },
   { label: 'Locations', href: '/locations', icon: 'map-pin' },
   { label: 'Resources', href: '/blog', icon: 'book-open' },
-  { label: 'Claim Help', href: '/claim-recovery', icon: 'shield-check' },
   { label: 'About', href: '/about-hari-kotian', icon: 'user' },
 ];
 ---
@@ -30,7 +29,7 @@ const navItems = [
     <!-- Logo -->
         <a href="/" class="logo" aria-label="Insurance Support - Home">
           <Icon name="shield" size="lg" class="logo-mark" aria-hidden="true" />
-          <span style="font-family: var(--font-display);">Insurance Support</span>
+          <span style="font-family: var(--font-display); white-space: nowrap;">Insurance Support</span>
         </a>
 
     <!-- Navigation -->
@@ -49,7 +48,7 @@ const navItems = [
                 <Icon name="phone" size="sm" />
                 <span>+91 99866 34506</span>
               </a>
-              <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20need%20help%20with%20my%20insurance%20claim." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="font-family: var(--font-sans);" aria-label="Chat on WhatsApp">
+              <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20am%20looking%20for%20the%20right%20insurance%20policy." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="font-family: var(--font-sans);" aria-label="Chat on WhatsApp">
                 <Icon name="whatsapp" size="sm" />
                 <span>WhatsApp</span>
               </a>
