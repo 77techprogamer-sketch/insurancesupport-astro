@@ -1,16 +1,27 @@
 ---
 // src/components/MobileStickyBar.astro
-// Acko/Policybazaar style mobile sticky action bar for immediate conversions
+// Mobile sticky action bar for quick conversions
 import Icon from '../components/icons/Icon.astro';
+
+interface Props {
+  phoneNumber?: string;
+}
+
+const phoneNumber = Astro.props.phoneNumber || '+91-9986634506';
+const phoneHref = `tel:${phoneNumber.replace(/[^+\d]/g, '')}`;
+const waHref = `https://wa.me/${phoneNumber.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Hari Kotian, I need help choosing the right insurance policy.')}`;
 ---
 
-<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-border px-4 py-3 flex items-center justify-between gap-3 md:hidden shadow-2xl">
-  <a href="tel:+919986634506" class="flex-1 flex items-center justify-center gap-2 bg-bg-muted hover:bg-bg-alt text-dark font-semibold py-2.5 px-4 rounded-xl text-sm transition-colors border border-border">
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-border px-3 py-3 flex items-center justify-between gap-2 md:hidden shadow-2xl" aria-label="Quick contact actions">
+  <a href={phoneHref} class="flex-1 flex items-center justify-center gap-2 bg-bg-muted hover:bg-bg-alt text-dark font-semibold py-2.5 px-3 rounded-xl text-sm transition-colors border border-border">
     <Icon name="phone" size="sm" class="text-accent" />
-    Call Now
+    Call
   </a>
-  <a href="/contact" class="flex-1 flex items-center justify-center gap-2 btn btn-primary text-white font-bold py-2.5 px-4 rounded-xl text-sm transition-all shadow-lg">
-    Free Consultation
-    <Icon name="arrow-right" size="sm" />
+  <a href={waHref} target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold py-2.5 px-3 rounded-xl text-sm transition-colors border border-emerald-200">
+    <Icon name="whatsapp" size="sm" />
+    WhatsApp
+  </a>
+  <a href="/get-started" class="flex-1 flex items-center justify-center gap-2 btn btn-primary text-white font-bold py-2.5 px-3 rounded-xl text-sm transition-all shadow-lg">
+    Free Consult
   </a>
 </div>

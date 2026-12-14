@@ -138,41 +138,86 @@ const faqs = [
 
   <main id="main" role="main">
     <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-content">
-        <div class="hero-badge animate-fade-in" style="font-family: var(--font-sans);">
-                  <Icon name="shield-check" size="sm" />
-                  <span>IRDAI Registered Advisor · Reg No: 0149161D</span>
-                </div>
+    <section class="hero hero-home" aria-labelledby="hero-title">
+      <div class="container hero-home-grid">
+        <div class="hero-content hero-copy">
+          <div class="hero-badge animate-fade-in" style="font-family: var(--font-sans);">
+            <Icon name="shield-check" size="sm" />
+            <span>IRDAI Registered Advisor · Reg No: 0149161D · Bengaluru</span>
+          </div>
 
-                <h1 id="hero-title" class="hero-title animate-slide-up stagger-1" style="font-family: var(--font-display);">
-                  Buy the right insurance.<br /><span style="color: var(--color-primary);">Get 100% support on every policy.</span>
-                </h1>
+          <h1 id="hero-title" class="hero-title animate-slide-up stagger-1" style="font-family: var(--font-display);">
+            Buy the right insurance.<br /><span style="color: var(--color-primary);">Get real support when it matters.</span>
+          </h1>
 
-                <p class="hero-desc animate-slide-up stagger-2" style="font-family: var(--font-sans);">
-                  Term, health, LIC, motor or pension — get a free, unbiased shortlist matched to your family and budget from Hari Kotian, IRDAI-certified advisor. And after you buy, we stay: claims, renewals, and policy updates, with 100% support on every policy we sell.
-                </p>
+          <p class="hero-desc animate-slide-up stagger-2" style="font-family: var(--font-sans);">
+            Get a free, unbiased shortlist for term, health, LIC, motor or pension insurance from <strong>Hari Kotian</strong>. You also get 100% post-purchase support for claims, renewals, and policy updates — not just a sales call.
+          </p>
 
-                <div class="hero-actions animate-slide-up stagger-3">
-                          <a href="/get-started" class="btn btn-primary btn-lg" style="font-family: var(--font-sans);" aria-label="Get free policy consultation">
-                            <Icon name="arrow-right" size="sm" />
-                            Get Free Policy Consultation
-                          </a>
-                          <a href="tel:+919986634506" class="btn btn-outline btn-lg" style="font-family: var(--font-sans);" aria-label="Call +91 99866 34506">
-                            <Icon name="phone" size="sm" />
-                            Call +91 99866 34506
-                          </a>
-                        </div>
+          <div class="hero-actions animate-slide-up stagger-3">
+            <a href="/get-started" class="btn btn-primary btn-lg" style="font-family: var(--font-sans);" aria-label="Get free policy consultation">
+              <Icon name="arrow-right" size="sm" />
+              Get Free Policy Consultation
+            </a>
+            <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20need%20help%20choosing%20the%20right%20insurance%20policy." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" style="font-family: var(--font-sans);" aria-label="WhatsApp Hari Kotian">
+              <Icon name="whatsapp" size="sm" />
+              WhatsApp +91 99866 34506
+            </a>
+          </div>
 
-                <!-- Trust Bar -->
-                <div class="hero-trust animate-slide-up stagger-4" role="list" aria-label="Trust indicators">
-                  {trustSignals.map((signal, i) => (
-                    <div class="hero-trust-item" role="listitem" style="font-family: var(--font-sans);">
-                      <Icon name="check" size="sm" />
-                      <span><strong>{signal.label}</strong> — {signal.detail}</span>
-                    </div>
-                  ))}
-                </div>
+          <p class="hero-microtrust animate-slide-up stagger-4" style="font-family: var(--font-sans);">
+            <span><Icon name="check" size="sm" /> Free consultation</span>
+            <span><Icon name="check" size="sm" /> No spam / no pressure</span>
+            <span><Icon name="check" size="sm" /> Pan-India guidance</span>
+          </p>
+
+          <div class="hero-trust animate-slide-up stagger-4" role="list" aria-label="Trust indicators">
+            {trustSignals.map((signal) => (
+              <div class="hero-trust-item" role="listitem" style="font-family: var(--font-sans);">
+                <Icon name="check" size="sm" />
+                <span><strong>{signal.label}</strong> — {signal.detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <aside class="hero-visual animate-slide-up stagger-2" aria-label="Advisor trust card">
+          <div class="advisor-card">
+            <div class="advisor-card-top">
+              <div class="advisor-avatar" aria-hidden="true">
+                <span>HK</span>
+              </div>
+              <div>
+                <p class="advisor-eyebrow">Your advisor</p>
+                <h2 class="advisor-name">Hari Kotian</h2>
+                <p class="advisor-role">IRDAI-Registered Insurance Advisor</p>
+              </div>
+            </div>
+
+            <div class="advisor-stats">
+              <div class="advisor-stat"><strong>25+</strong><span>Years experience</span></div>
+              <div class="advisor-stat"><strong>100%</strong><span>Post-sale support</span></div>
+              <div class="advisor-stat"><strong>Pan-India</strong><span>Phone & WhatsApp</span></div>
+            </div>
+
+            <div class="advisor-points">
+              <div class="advisor-point"><Icon name="shield-check" size="sm" /><span>Right cover first — no product pushing</span></div>
+              <div class="advisor-point"><Icon name="document" size="sm" /><span>Claim, renewal & policy-update help</span></div>
+              <div class="advisor-point"><Icon name="map-pin" size="sm" /><span>Based in Bengaluru, serving across India</span></div>
+            </div>
+
+            <div class="advisor-contact">
+              <a href="tel:+919986634506" class="advisor-contact-link">
+                <span class="advisor-contact-label">Call / WhatsApp</span>
+                <span class="advisor-contact-value">+91 99866 34506</span>
+              </a>
+              <a href="https://insurancesupport.online/" class="advisor-contact-link advisor-contact-link-muted">
+                <span class="advisor-contact-label">Website</span>
+                <span class="advisor-contact-value">insurancesupport.online</span>
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -345,19 +390,21 @@ const faqs = [
     <!-- CTA Section -->
     <section class="section" style="background: var(--gradient-hero);" aria-labelledby="cta-title">
       <div class="container">
-        <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+        <div style="max-width: 760px; margin: 0 auto; text-align: center;">
+          <p class="section-label" style="font-family: var(--font-sans); color: #a7f3d0; justify-content:center;">Free · No obligation · IRDAI Registered</p>
           <h2 id="cta-title" class="section-title" style="color: var(--color-text-inverse); font-family: var(--font-display);">Ready to buy the right cover — with 100% support?</h2>
-          <p class="section-desc" style="color: rgba(255,255,255,0.9); font-family: var(--font-sans);">Get your free consultation and a shortlist matched to your family and budget. No obligation, no pressure — just honest advice.</p>
+          <p class="section-desc" style="color: rgba(255,255,255,0.9); font-family: var(--font-sans);">Get a free consultation and a shortlist matched to your family and budget. Speak directly with Hari Kotian for new policies, renewals, or claim guidance.</p>
           <div class="hero-actions" style="margin-top: var(--space-8);">
-                                <a href="/get-started" class="btn btn-accent btn-lg" style="font-family: var(--font-sans);">
-                                  <Icon name="arrow-right" size="sm" />
-                                  Get Free Consultation
-                                </a>
-                                <a href="tel:+919986634506" class="btn btn-outline btn-lg" style="font-family: var(--font-sans); border-color: var(--color-text-inverse); color: var(--color-text-inverse);">
-                                  <Icon name="phone" size="sm" />
-                                  Call +91 99866 34506
-                                </a>
-                              </div>
+            <a href="/get-started" class="btn btn-accent btn-lg" style="font-family: var(--font-sans);">
+              <Icon name="arrow-right" size="sm" />
+              Get Free Consultation
+            </a>
+            <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20want%20a%20free%20insurance%20consultation." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg" style="font-family: var(--font-sans); border-color: var(--color-text-inverse); color: var(--color-text-inverse);">
+              <Icon name="whatsapp" size="sm" />
+              WhatsApp +91 99866 34506
+            </a>
+          </div>
+          <p style="margin-top: var(--space-5); color: rgba(255,255,255,0.82); font-size: 0.95rem; font-family: var(--font-sans);">Point of contact: <a href="tel:+919986634506" style="color:#fff; text-decoration:underline;">+91 99866 34506</a> · <a href="https://insurancesupport.online/" style="color:#fff; text-decoration:underline;">insurancesupport.online</a></p>
         </div>
       </div>
     </section>

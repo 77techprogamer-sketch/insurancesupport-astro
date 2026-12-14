@@ -14,7 +14,7 @@ import InsuranceCalculator from '../../components/InsuranceCalculator';
   dateModified="2026-10-22"
   geoPlaceName="Jalahalli, Bengaluru"
   geoPosition="13.0159;77.5522"
-  lang="en-IN"
+  pageLang="en-IN"
 >
 
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -80,7 +80,7 @@ import InsuranceCalculator from '../../components/InsuranceCalculator';
         "name": "Can I get a free insurance consultation before buying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Every engagement starts with a free, no-obligation consultation to understand your needs, assess existing policies, and recommend suitable options. Book a call back or call +91-9986634506 directly."
+          "text": "Absolutely. Every engagement starts with a free, no-obligation consultation to understand your needs, assess existing policies, and recommend suitable options. Book a call back or contact Hari Kotian directly at +91-9986634506 (https://insurancesupport.online)."
         }
       },
       {
@@ -214,13 +214,14 @@ import InsuranceCalculator from '../../components/InsuranceCalculator';
 
           <div class="flex items-start gap-3">
             <input type="checkbox" id="svc-dpdp" name="dpdp_consent" required class="mt-1 w-4 h-4 accent-emerald-500 border-white/20 rounded bg-slate-800 focus:ring-2 focus:ring-emerald-400" />
-            <label htmlFor="svc-dpdp" class="text-sm text-slate-300">I consent to being contacted per the <a href="/privacy-policy/" class="underline hover:text-emerald-300">Privacy Policy</a> and DPDP Act 2023.</label>
+            <label for="svc-dpdp" class="text-sm text-slate-300">I consent to being contacted per the <a href="/privacy-policy/" class="underline hover:text-emerald-300">Privacy Policy</a> and DPDP Act 2023.</label>
           </div>
 
           <div class="text-center pt-2">
             <button type="submit" class="w-full md:w-auto px-10 py-4 bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-bold rounded-xl text-lg shadow-xl shadow-emerald-500/20 transition-all hover:scale-[1.02]">
               Request a Call Back
             </button>
+            <p class="mt-4 text-sm text-slate-400">Or contact Hari Kotian directly: <a href="tel:+919986634506" class="text-emerald-300 underline">+91 99866 34506</a> · <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20need%20help%20choosing%20the%20right%20insurance%20policy." target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">WhatsApp</a> · <a href="https://insurancesupport.online/" class="text-emerald-300 underline">insurancesupport.online</a></p>
           </div>
 
           <div id="svc-error" class="hidden rounded-xl border border-red-400/40 bg-red-500/10 p-4 text-center text-red-200" role="alert"></div>

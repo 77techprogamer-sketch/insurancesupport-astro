@@ -39,6 +39,7 @@ export interface Props {
   pageLang?: string;   // e.g. "hi-IN", "bn-IN" — defaults to "en-IN"
   ogLocale?: string;   // e.g. "hi_IN", "bn_IN" — defaults to "en_IN"
   pageType?: string;  // e.g. "homepage", "service", "city", "location", "compare", "faq", "blog-index", "search"
+  ogType?: string;    // e.g. "website" | "article"
 }
 
 const pageLocale = Astro.props.ogLocale || 'en_IN';
@@ -46,7 +47,7 @@ const pageLangCode = Astro.props.pageLang || 'en-IN';
 const pageMetaRegion = Astro.props.geoRegion || 'IN-KA';
 const pageMetaPlace = Astro.props.geoPlaceName || 'Bengaluru';
 const pageMetaPosition = Astro.props.geoPosition || '13.0159;77.5522';
-const pageDescription = Astro.props.description || 'Insurance Support by Hari Kotian provides insurance guidance and claim assistance from Bengaluru.';
+const pageDescription = Astro.props.description || 'Insurance Support by Hari Kotian provides insurance guidance and claim assistance from Bengaluru. Call +91 9986634506.';
 const pageOgImage = Astro.props.ogImage || 'https://insurancesupport.online/og-image.png';
 const pageNoIndex = Astro.props.noIndex || false;
 const pageNoIndexFollow = Astro.props.noIndexFollow || false;
@@ -55,8 +56,8 @@ const pageDateModified = Astro.props.dateModified;
 const pageKeywords = Astro.props.keywords;
 const pageTitle = Astro.props.title;
 const pageSkipDefaultHreflang = Astro.props.skipDefaultHreflang != null ? Astro.props.skipDefaultHreflang : false;
-const pageSkipGlobalLocationSchema = Astro.props.skipGlobalLocationSchema != null ? Astro.props.skipGlobalLocationSchema : false;
 const pageSkipGlobalOrgSchema = Astro.props.skipGlobalOrgSchema != null ? Astro.props.skipGlobalOrgSchema : false;
+const pageOgType = Astro.props.ogType || (Astro.props.pageType === 'blog-post' ? 'article' : 'website');
 
 import { PAGE_KEYWORDS } from '../data/page-keywords';
 
@@ -85,11 +86,20 @@ const phoneE164 = "+919986634506";
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "InsuranceAgency",
+  "@type": ["InsuranceAgency", "LocalBusiness"],
   "@id": `${siteUrl}/#organization`,
   "name": siteName,
+  "alternateName": "Insurance Support Online",
   "url": siteUrl,
   "logo": `${siteUrl}/logo.png`,
+  "image": `${siteUrl}/og-image.png`,
+  "description": "Insurance Support by Hari Kotian helps families buy the right term, health, life, motor and pension insurance and provides claim and renewal support across India from Bengaluru.",
+  "telephone": phoneE164,
+  "email": "hari@insurancesupport.online",
+  "priceRange": "₹1000 - ₹50000",
+  "currenciesAccepted": "INR",
+  "paymentAccepted": "Cash, Credit Card, Debit Card, Net Banking, UPI",
+  "foundingDate": "1998",
   "sameAs": [
     "https://www.facebook.com/insurancesupport",
     "https://twitter.com/insurancesup",
@@ -101,7 +111,8 @@ const organizationSchema = {
     "@type": "ContactPoint",
     "telephone": phoneE164,
     "contactType": "customer service",
-    "availableLanguage": ["English", "Hindi", "Kannada", "Tamil", "Telugu", "Marathi", "Gujarati", "Malayalam"],
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Hindi", "Kannada", "Tamil", "Telugu", "Marathi", "Gujarati", "Malayalam"]
   },
   "address": {
     "@type": "PostalAddress",
@@ -109,13 +120,24 @@ const organizationSchema = {
     "addressLocality": "Bengaluru",
     "addressRegion": "Karnataka",
     "postalCode": "560013",
-    "addressCountry": "IN",
+    "addressCountry": "IN"
   },
-  "areaServed": {
-    "@type": "State",
-    "name": "Karnataka",
-    "url": "https://insurancesupport.online/cities/bengaluru/",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 13.0159,
+    "longitude": 77.5522
   },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Bengaluru" },
+    { "@type": "Country", "name": "India" }
+  ],
+  "founder": { "@id": `${siteUrl}/about-hari-kotian/#person` },
   "knowsAbout": [
     "Insurance Claim Assistance",
     "Insurance Policy Review",
@@ -131,18 +153,10 @@ const organizationSchema = {
   ],
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Insurance Broker License",
-    "recognizedBy": {
-      "@type": "Organization",
-      "name": "IRDAI",
-      "url": "https://www.irdai.gov.in/"
-    }
-  },
-  "foundingDate": "1998",
-  "numberOfEmployees": "1-10",
-  "currenciesAccepted": "INR",
-  "paymentAccepted": "Cash, Credit Card, Debit Card, Net Banking, UPI",
-  "priceRange": "₹1000 - ₹50000"
+    "credentialCategory": "IRDAI Insurance Advisor Registration",
+    "recognizedBy": { "@type": "Organization", "name": "IRDAI", "url": "https://www.irdai.gov.in/" },
+    "identifier": "0149161D"
+  }
 };
 
 const websiteSchema = {
@@ -219,75 +233,6 @@ const personSchema = {
   }
 };
 
-const locationSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${siteUrl}/#local-business`,
-  "name": "Insurance Support",
-  "description": "Insurance guidance and claim assistance provided by Hari Kotian from Bengaluru.",
-  "url": siteUrl,
-  "telephone": phoneE164,
-  "email": "hari@insurancesupport.online",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Bahubali Nagar, Jalahalli, Bengaluru, Karnataka 560013",
-    "addressLocality": "Bengaluru",
-    "addressRegion": "Karnataka",
-    "postalCode": "560013",
-    "addressCountry": "IN",
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 13.0159,
-    "longitude": 77.5522,
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-    ],
-    "opens": "09:00",
-    "closes": "18:00",
-  },
-  "priceRange": "₹1000 - ₹50000",
-  "paymentAccepted": "Cash, Credit Card, Debit Card, Net Banking, UPI",
-  "servesCuisine": "Insurance Services",
-  "areaServed": {
-    "@type": "State",
-    "name": "Karnataka",
-    "url": "https://insurancesupport.online/cities/bengaluru/"
-  },
-  "knowsAbout": [
-    "Insurance Claim Assistance",
-    "Insurance Policy Review",
-    "Health Insurance Planning",
-    "Life Insurance Advisory",
-    "Motor Insurance Claims",
-    "IRDAI Grievance Redressal",
-    "Insurance Ombudsman Process",
-    "Bima Bharosa Portal",
-    "LIC Policy Services",
-    "Policy Revival",
-    "Claim Rejection Appeals"
-  ],
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Insurance Broker License",
-    "recognizedBy": {
-      "@type": "Organization",
-      "name": "IRDAI",
-      "url": "https://www.irdai.gov.in/"
-    }
-  },
-  "foundingDate": "1998",
-  "currenciesAccepted": "INR"
-};
-
 const mergedKeywords = PAGE_KEYWORDS[mergedProps.pageType] ?? [];
 const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
   ? [...new Set([...mergedKeywords, ...pageKeywords.split(',').map(k => k.trim()).filter(Boolean)])].join(', ')
@@ -306,7 +251,8 @@ const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
     <meta name="author" content="Hari Kotian" />
     <meta name="robots" content={pageNoIndex ? "noindex, nofollow" : pageNoIndexFollow ? "noindex, follow" : "index, follow"} />
     <link rel="canonical" href={pageCanonical} />
-    <link rel="author" href="https://insurancesupport.online/about/" />
+    <link rel="author" href="https://insurancesupport.online/about-hari-kotian/" />
+    <meta name="theme-color" content="#0f2a52" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -319,7 +265,7 @@ const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
     <meta name="geo.placename" content={pageMetaPlace} />
     <meta name="geo.position" content={pageMetaPosition} />
     <meta name="ICBM" content={pageMetaPosition} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={pageOgType} />
     <meta property="og:url" content={pageCanonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
@@ -338,8 +284,7 @@ const combinedKeywords = mergedKeywords.length > 0 && pageKeywords
         {!pageSkipGlobalOrgSchema && <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />}
         <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
         <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-        {!pageSkipGlobalLocationSchema && <script type="application/ld+json" set:html={JSON.stringify(locationSchema)} />}
-        {pageDateModified && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "name": pageTitle, "description": pageDescription, "datePublished": pageDateModified, "dateModified": pageDateModified, "url": pageCanonical, "publisher": { "@type": "Organization", "name": siteName, "url": siteUrl } })} />}
+        {pageDateModified && <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "name": pageTitle, "description": metaDescription, "dateModified": pageDateModified, "url": pageCanonical, "inLanguage": pageLangCode, "isPartOf": { "@id": `${siteUrl}/#website` }, "about": { "@id": `${siteUrl}/#organization` } })} />}
   </head>
   <body data-page={Astro.props.pageType || ''}>
         <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-inverse focus:rounded focus:ring-2 focus:ring-offset-2">Skip to main content</a>
