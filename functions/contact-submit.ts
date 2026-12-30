@@ -1,152 +1,106 @@
 // functions/contact-submit.ts
-// Cloudflare Pages Function — accepts generic contact-form submissions
+// Cloudflare Pages Function - contact and callback forms.
+//
+// This endpoint used to answer `success: true` unconditionally: the KV write
+// pointed at a binding that was never declared, the D1 write was wrapped in a
+// try/catch that swallowed its own failure, and nothing notified anyone. A
+// visitor could leave a phone number, be told Hari would call, and hear nothing.
+// It now reports success only after the enquiry is stored and emailed.
 
-interface ContactData {
-  name: string;
-  phone: string;
-  email?: string;
-  category?: string;
-  insurer?: string;
-  amountBand?: string;
-  message: string;
-}
+import {
+  CALL_FALLBACK,
+  LeadError,
+  failure,
+  getClientIP,
+  isValidEmail,
+  json,
+  looksAutomated,
+  normalizePhone,
+  notifyByEmail,
+  overRateLimit,
+  preflight,
+  readBody,
+  storeLead,
+} from './_lib/leads';
 
-const rateLimit = new Map<string, { count: number; resetAt: number }>();
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const windowMs = 60 * 60 * 1000;
-  const maxRequests = 10;
-  const record = rateLimit.get(ip);
-  if (!record || now > record.resetAt) {
-    rateLimit.set(ip, { count: 1, resetAt: now + windowMs });
-    return true;
-  }
-  if (record.count >= maxRequests) return false;
-  record.count++;
-  return true;
-}
-
-function getClientIP(request: Request): string {
-  return request.headers.get('CF-Connecting-IP') ||
-    request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() || 'unknown';
-}
+const MAX_PER_HOUR = 10;
 
 export async function onRequestPost(context: any) {
   const { request, env } = context;
   const ip = getClientIP(request);
 
-  if (!checkRateLimit(ip)) {
-    return new Response(JSON.stringify({ success: false, error: 'Too many requests. Please try again later.' }), {
-      status: 429, headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
-  let data: ContactData;
   try {
-    data = await request.json();
-  } catch {
-    return new Response(JSON.stringify({ success: false, error: 'Invalid JSON body' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
+    if (overRateLimit('contact', ip, MAX_PER_HOUR)) {
+      throw new LeadError('Too many requests from this connection. Please try again in an hour.', 429);
+    }
+
+    const body = await readBody(request);
+
+    const automated = looksAutomated(body);
+    if (automated) {
+      // Answer as if it worked so a script does not retry, and record nothing.
+      console.warn(`contact-submit: ignored automated submission (${automated}) from ${ip}`);
+      return json({ success: true, message: 'Thank you.' });
+    }
+
+    const name = String(body.name ?? '').trim();
+    const phone = normalizePhone(body.phone);
+    const message = String(body.message ?? '').trim();
+    const email = body.email ? String(body.email).trim().toLowerCase() : null;
+    const category = body.category ? String(body.category).trim() : null;
+    const insurer = body.insurer ? String(body.insurer).trim() : null;
+    const amountBand = body.amountBand ? String(body.amountBand).trim() : null;
+    const page = body.page ? String(body.page).trim().slice(0, 200) : null;
+
+    if (!name) throw new LeadError('Please enter your name.', 400);
+    if (!phone) throw new LeadError('Please enter a valid 10-digit phone number.', 400);
+    if (!message) throw new LeadError('Please tell us what you need help with.', 400);
+    if (email && !isValidEmail(email)) throw new LeadError('Please check the email address.', 400);
+
+    const lead = {
+      type: 'contact_form' as const,
+      name,
+      email,
+      phone,
+      category,
+      message,
+      extra: { insurer, amountBand, page },
+    };
+
+    const stored = await storeLead(env, lead, request, ip);
+
+    await notifyByEmail(env, `New enquiry: ${category || 'General'} - ${name} (${phone})`, [
+      'A new enquiry came in through insurancesupport.online.',
+      '',
+      `Name:      ${name}`,
+      `Phone:     ${phone}`,
+      `Email:     ${email || '-'}`,
+      `Need:      ${category || '-'}`,
+      `Insurer:   ${insurer || '-'}`,
+      `Amount:    ${amountBand || '-'}`,
+      `Page:      ${page || '-'}`,
+      `Message:   ${message}`,
+      '',
+      `Reference: ${stored.id}`,
+      `Received:  ${stored.createdAt}`,
+      `IP:        ${ip}`,
+    ]);
+
+    return json({
+      success: true,
+      message: 'Your message has been sent successfully. Hari Kotian will contact you shortly.',
     });
+  } catch (error) {
+    return failure(error);
   }
-
-  // Validate required fields
-  if (!data.name || !data.name.toString().trim()) {
-    return new Response(JSON.stringify({ success: false, error: 'Missing required field: name' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
-  }
-  if (!data.phone || !data.phone.toString().trim()) {
-    return new Response(JSON.stringify({ success: false, error: 'Missing required field: phone' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
-  }
-  if (!data.message || !data.message.toString().trim()) {
-    return new Response(JSON.stringify({ success: false, error: 'Missing required field: message' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
-  // Extract last 10 digits for clean Indian phone storage
-  const digitsOnly = (data.phone || '').replace(/\D/g, '');
-  if (digitsOnly.length < 10) {
-    return new Response(JSON.stringify({ success: false, error: 'Please enter a valid 10-digit phone number' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
-  }
-  const cleanedPhone = digitsOnly.slice(-10);
-
-  const record: any = {
-    id: crypto.randomUUID(),
-    type: 'contact_form',
-    name: data.name.trim(),
-    email: data.email ? data.email.trim().toLowerCase() : null,
-    phone: cleanedPhone,
-    raw_phone: data.phone.trim(),
-    category: data.category || null,
-    insurer: data.insurer ? data.insurer.toString().trim() : null,
-    amountBand: data.amountBand ? data.amountBand.toString().trim() : null,
-    message: data.message.trim(),
-    ip,
-    userAgent: request.headers.get('User-Agent') || 'unknown',
-    referer: request.headers.get('Referer') || 'direct',
-    timestamp: new Date().toISOString(),
-  };
-
-  console.log('NEW CONTACT SUBMISSION:', JSON.stringify(record, null, 2));
-
-  if (env?.LEADS_KV) {
-    try {
-      const key = `contact:${record.timestamp}:${record.id}`;
-      await env.LEADS_KV.put(key, JSON.stringify(record), { expirationTtl: 60 * 60 * 24 * 30 });
-    } catch (e) { console.error('KV failed:', e); }
-  }
-
-  if (env?.LEADS_DB) {
-    try {
-      await env.LEADS_DB.prepare(`
-        INSERT INTO leads (id, type, name, email, phone, category, message, ip, user_agent, referer, data, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).bind(
-        record.id,
-        record.type,
-        record.name,
-        record.email,
-        record.phone,
-        record.category,
-        record.message,
-        record.ip,
-        record.userAgent,
-        record.referer,
-        JSON.stringify(record),
-        record.timestamp
-      ).run();
-      console.log('Contact lead stored in D1');
-    } catch (e) { console.error('D1 failed:', e); }
-  }
-
-  return new Response(JSON.stringify({
-    success: true,
-    message: 'Your message has been sent successfully. Hari Kotian will contact you shortly.',
-  }), {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    },
-  });
 }
 
 export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    },
-  });
+  return preflight();
+}
+
+// Kept so a browser that lands here by accident is told what the endpoint is
+// for rather than getting Cloudflare's generic 405.
+export async function onRequestGet() {
+  return json({ success: false, error: `This endpoint accepts POST from the enquiry forms. ${CALL_FALLBACK}` }, 405);
 }

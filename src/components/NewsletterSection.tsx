@@ -1,24 +1,39 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  // When this form appeared; see looksAutomated() in functions/_lib/leads.ts.
+  const formStartedAt = useRef(Date.now());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
     setStatus('loading');
+    setErrorMessage('');
     try {
       const res = await fetch('/newsletter-signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email,
+          page: window.location.pathname,
+          _hp: honeypot,
+          _ts: formStartedAt.current,
+        }),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.error || 'Signup failed');
       setStatus('success');
       setEmail('');
-    } catch {
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Something went wrong. Please try again.',
+      );
       setStatus('error');
     }
   };
@@ -67,6 +82,19 @@ export default function NewsletterSection() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Bot check: hidden from people, so anything typed here is automated. */}
+                    <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                      <label htmlFor="newsletter-hp">Leave this field empty</label>
+                      <input
+                        type="text"
+                        id="newsletter-hp"
+                        name="_hp"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
                     <div className="space-y-2 text-left">
                       <label htmlFor="newsletter-email" className="text-sm font-bold text-[rgba(255,255,255,0.8)]" style={{ fontFamily: "'Inter', sans-serif" }}>Email Address</label>
                       <div className="relative">
@@ -97,7 +125,7 @@ export default function NewsletterSection() {
                       )}
                     </button>
                     {status === 'error' && (
-                      <p className="text-red-400 text-sm text-center">Something went wrong. Please try again.</p>
+                      <p className="text-red-400 text-sm text-center">{errorMessage || 'Something went wrong. Please try again.'}</p>
                     )}
                     <p className="text-xs text-[rgba(255,255,255,0.4)] text-center mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
                     We respect your privacy. Unsubscribe at any time.

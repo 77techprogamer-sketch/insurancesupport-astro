@@ -47,6 +47,11 @@ import TrustStrip from '../components/TrustStrip';
         <h2 class="text-2xl font-bold text-white mb-6 text-center">Request a Free Consultation</h2>
 
         <form id="quoteForm" class="space-y-5">
+          <!-- Bot check: hidden from people, so anything typed here is automated. -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+            <label for="quote-hp">Leave this field empty</label>
+            <input type="text" id="quote-hp" name="_hp" tabindex="-1" autocomplete="off" />
+          </div>
           <!-- Insurance Need: Visual Option Chips instead of native select -->
           <fieldset>
             <legend class="block text-sm font-semibold text-slate-300 mb-3">Select Insurance Need <span class="text-emerald-400" aria-hidden="true">*</span></legend>
@@ -202,6 +207,10 @@ import TrustStrip from '../components/TrustStrip';
 </BaseLayout>
 
 <script is:inline>
+  // When the form appeared. A person cannot fill this in faster than MIN_FILL_MS,
+  // so a submit that arrives sooner did not come from a person.
+  const quoteFormStartedAt = Date.now();
+
   // Radio group visual feedback
   document.querySelectorAll('#category-options input[type="radio"]').forEach(radio => {
     radio.addEventListener('change', () => {
@@ -238,6 +247,9 @@ import TrustStrip from '../components/TrustStrip';
           insurer,
           amountBand,
           message,
+          page: window.location.pathname,
+          _hp: (values.get('_hp') || '').toString(),
+          _ts: quoteFormStartedAt,
         }),
       });
       const result = await response.json();
