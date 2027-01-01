@@ -82,6 +82,11 @@ const fieldLabels: Record<string, { label: string; type: string; placeholder: st
     data-magnet-slug={magnetSlug}
     novalidate
   >
+    {/* Bot check: hidden from people, so anything typed here is automated. */}
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+      <label for={`${magnetSlug}-hp`}>Leave this field empty</label>
+      <input type="text" id={`${magnetSlug}-hp`} name="_hp" tabindex="-1" autocomplete="off" />
+    </div>
     <div class="text-center mb-6">
       <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full mb-3">
         <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -184,6 +189,9 @@ const fieldLabels: Record<string, { label: string; type: string; placeholder: st
 </style>
 
 <script>
+  // When the form appeared; see looksAutomated() in functions/_lib/leads.ts.
+  const leadFormStartedAt = Date.now();
+
   document.addEventListener('DOMContentLoaded', () => {
     const forms = document.querySelectorAll<HTMLFormElement>('.lead-magnet-form');
     forms.forEach((form) => {
@@ -216,10 +224,17 @@ const fieldLabels: Record<string, { label: string; type: string; placeholder: st
           const response = await fetch('/lead-capture', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ magnetSlug, ...data })
+            body: JSON.stringify({ magnetSlug, page: window.location.pathname, _ts: leadFormStartedAt, ...data })
           });
 
-          if (!response.ok) throw new Error('Submission failed');
+          const payload = await response.json().catch(() => ({} as Record<string, unknown>));
+          if (!response.ok || !payload.success) {
+            throw new Error(
+              typeof payload.error === 'string' && payload.error
+                ? payload.error
+                : 'We could not send your request. Please call +91-99866-34506.'
+            );
+          }
 
           // Track conversion (Google Analytics)
           if (typeof (window as any).gtag === 'function') {
@@ -248,7 +263,9 @@ const fieldLabels: Record<string, { label: string; type: string; placeholder: st
           }
         } catch (error) {
           console.error('Lead capture error:', error);
-          alert('Something went wrong. Please try again or WhatsApp us: +91 99866 34506');
+          alert(error instanceof Error && error.message
+            ? error.message
+            : 'Something went wrong. Please try again or WhatsApp us: +91 99866 34506');
           submitBtn.disabled = false;
           submitText.textContent = originalText;
           submitArrow.classList.remove('hidden');
