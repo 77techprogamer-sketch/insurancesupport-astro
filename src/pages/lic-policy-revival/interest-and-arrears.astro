@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival Interest and Arrears: What You Pay";
+const DESCRIPTION = "What the LIC revival amount is made of: unpaid premiums from the first unpaid premium, interest compounding half-yearly at LIC's rate, and how to get the exact quotation.";
+const KEYWORDS = "LIC policy revival interest, LIC revival arrears, LIC late fee revival, LIC revival interest rate, LIC revival quotation";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/interest-and-arrears/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "What is the interest rate on LIC policy revival?",
+    answer: "LIC fixes the rate from time to time and states it in the policy document for each 12-month period from 1 May to 30 April. LIC's Jeevan Raksha policy document states 9.50% p.a. compounding half-yearly for the period 1 May 2026 to 30 April 2027. The rate can differ by plan, so check your policy document and revival quotation."
+  },
+  {
+    question: "How is the LIC revival amount calculated?",
+    answer: "It is all arrears of premium from the date of first unpaid premium, plus interest compounding half-yearly at the rate LIC fixes. Because interest compounds half-yearly, the total is more than simple interest on each unpaid premium. LIC's revival quotation for your policy number gives the exact amount."
+  },
+  {
+    question: "Is there a late fee concession on LIC revival?",
+    answer: "LIC runs special revival campaigns from time to time. In its press release of 2 January 2026, LIC offered up to 30% concession on the late fee for non-linked plans, capped at Rs 5,000, from 1 January to 2 March 2026, with a full waiver for micro insurance plans. Campaigns are time-bound; check whether one is running when you revive."
+  },
+  {
+    question: "Does the revival quotation guarantee that my policy will be revived?",
+    answer: "No. The quotation shows what you owe. Revival still depends on LIC being satisfied about continued insurability and approving the request, and LIC's policy conditions say LIC may accept at original terms, with modified terms, or decline."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival on payment of all arrears of premium with interest compounding half-yearly; 9.50% p.a. for 1 May 2026 to 30 April 2027" },
+  { label: "LIC Policy Conditions", url: "https://licindia.in/policy-conditions", note: "revival on payment of all arrears of premiums with interest at the rate fixed by LIC" },
+  { label: "LIC press release, 2 January 2026: Special Revival Campaign", url: "https://www.licindia.in/documents/d/guest/press-release-src-english-02012026", note: "late fee concession table for the 1 January to 2 March 2026 campaign" },
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clause 1.10", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival means restoration on receipt of all premiums due and other charges or late fee" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Interest and Arrears', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Interest and Arrears</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        The revival amount has two parts: the premiums you did not pay from the date of first unpaid premium, and
+        interest on them. LIC's policy documents say the interest is compounded half-yearly at the rate LIC fixes from
+        time to time. Here is what that means and how to get the exact figure for your policy.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">What you pay to revive</p>
+        <p class="text-yellow-900">
+          <strong>All arrears of premium from the first unpaid premium + interest compounding half-yearly at LIC's rate.</strong>
+          LIC's Jeevan Raksha policy document states the rate for 1 May 2026 to 30 April 2027 is 9.50% p.a. compounding half-yearly.
+          Rates are set for each 12-month period and can differ by plan. The revival quotation for your policy is the exact amount.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What the policy document says</h2>
+      <p>
+        LIC's Jeevan Raksha policy document (UIN 512N368V01) says revival is effected "on payment of all the arrears of
+        premium(s) together with interest (compounding half yearly) at such rate as may be fixed by the Corporation from
+        time to time", and on LIC being satisfied about continued insurability. It then states the rate for the current
+        12-month period: for 1 May 2026 to 30 April 2027, 9.50% p.a. compounding half-yearly. LIC's policy conditions
+        page uses the same wording: all arrears of premiums together with interest at such rate as fixed by the
+        Corporation from time to time.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Why half-yearly compounding matters</h2>
+      <p>
+        Interest on each unpaid premium is added to the amount and itself earns interest every six months. So the
+        longer a premium stays unpaid, the faster the gap between the premium and the revival amount grows.
+      </p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 my-6">
+        <p class="font-semibold text-slate-900 mb-2">Illustration only (not a LIC quotation)</p>
+        <p class="text-sm text-slate-600">
+          One premium of Rs 20,000 left unpaid for two years at 9.50% p.a. compounding half-yearly would grow to about
+          Rs 20,000 x (1 + 0.0475)^4 = <strong>Rs 24,079</strong>. The actual revival amount is calculated by LIC for
+          each unpaid instalment from its own due date, so use the quotation, not this estimate.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">How to get the exact figure: the revival quotation</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>LIC customer portal or MyLIC app:</strong> log in and check the policy status and revival amount where the policy is eligible for online revival. If the quotation is not shown, the servicing branch gives it.</li>
+        <li><strong>Servicing branch:</strong> ask for a revival quotation for your policy number. It sets out the arrears and interest.</li>
+        <li><strong>Check it before paying:</strong> the quotation tells you what you owe. It does not mean the policy is revived; LIC still has to approve the revival and issue the revival receipt.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Late fee concessions in LIC revival campaigns</h2>
+      <p>
+        LIC runs special revival campaigns from time to time with a concession on the late fee. The most recent one
+        announced by press release (2 January 2026) ran from 1 January to 2 March 2026 for individual lapsed policies.
+        It offered a concession on the late fee for all non-linked plans, up to 30%, capped at Rs 5,000:
+      </p>
+      <div class="overflow-x-auto my-6">
+        <table class="min-w-full border border-slate-200 text-sm">
+          <thead class="bg-blue-50">
+            <tr>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">Total receivable premium</th>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">Late fee concession</th>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">Maximum concession</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-3">Up to Rs 1,00,000</td><td class="p-3">30%</td><td class="p-3">Rs 3,000</td></tr>
+            <tr><td class="p-3">Rs 1,00,001 to Rs 3,00,000</td><td class="p-3">30%</td><td class="p-3">Rs 4,000</td></tr>
+            <tr><td class="p-3">Rs 3,00,001 and above</td><td class="p-3">30%</td><td class="p-3">Rs 5,000</td></tr>
+            <tr><td class="p-3">Micro insurance plans</td><td class="p-3">100%</td><td class="p-3">Full</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Under that campaign, policies could be revived within 5 years from the date of first unpaid premium, and there
+        were no concessions on medical or health requirements. Campaign terms are time-bound and change each time. Check
+        LIC's press release page or ask the branch whether a campaign is running when you revive.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Want the revival figure checked before you pay?"
+        text="Call 99866 34506 with your policy number. We will look at the arrears and interest on your revival quotation and check whether any campaign concession applies."
+      />
+
+      <p class="text-sm text-slate-500">
+        Also read: <a href="/lic-policy-revival/revival-window/" class="text-blue-700 underline">the revival period</a> and
+        <a href="/lic-policy-revival/process-and-documents/" class="text-blue-700 underline"> the form and documents</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>

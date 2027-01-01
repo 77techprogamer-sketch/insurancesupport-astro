@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival: How to Revive a Lapsed LIC Policy";
+const DESCRIPTION = "What LIC's current rules say about reviving a lapsed policy: the five-year window, arrears and interest, health checks, bonuses and surrender value.";
+const KEYWORDS = "LIC policy revival, revive lapsed LIC policy, lapsed LIC policy revival, LIC revival rules, LIC policy revival process";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Can a lapsed LIC policy be revived?",
+    answer: "Yes, if it is revived within the revival period, which IRDAI's product rules set at five consecutive complete years from the date of first unpaid premium for non-linked policies, and three years for linked policies. LIC also has to be satisfied about continued insurability, and the policyholder pays all arrears of premium with interest."
+  },
+  {
+    question: "How long does LIC give to revive a lapsed policy?",
+    answer: "Five consecutive complete years from the date of first unpaid premium for a non-linked policy, and before the date of maturity and during the life assured's lifetime. For a linked policy the revival period is three consecutive complete years."
+  },
+  {
+    question: "What does it cost to revive a lapsed LIC policy?",
+    answer: "All arrears of premium from the first unpaid premium, plus interest compounding half-yearly at the rate LIC fixes from time to time. LIC's current policy document for Jeevan Raksha states 9.50% p.a. compounding half-yearly for 1 May 2026 to 30 April 2027. The revival quotation for your policy is the exact figure."
+  },
+  {
+    question: "Is a medical examination required to revive a LIC policy?",
+    answer: "LIC decides on continued insurability under its underwriting policy. It asks for a personal statement of health on Form 680 and, where it considers it necessary, medical reports. LIC's policy conditions say the cost of medical reports for revival is borne by the life assured, and LIC may accept the revival at original terms, with modified terms, or decline it."
+  },
+  {
+    question: "What happens if a lapsed LIC policy is not revived?",
+    answer: "If the policy had acquired a surrender value, it does not lapse completely: under IRDAI's 2024 rules it continues as a paid-up policy for a reduced sum assured with vested bonuses attached. If it had not acquired a surrender value, it terminates after the revival period, and under LIC's regular premium policy documents nothing is payable."
+  },
+  {
+    question: "What happens to LIC bonuses when a policy lapses and is revived?",
+    answer: "A policy participates in profits only while it is in force. Vested bonuses already declared remain attached to a paid-up policy. Revival restores the policy with all the benefits mentioned in the policy document, but no bonus accrues for the period the policy was not in force."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const LINKS = [
+  { href: "/lic-policy-revival/revival-window/", title: "Revival period and last date", text: "Five consecutive complete years from the first unpaid premium, and what happens when the window closes." },
+  { href: "/lic-policy-revival/interest-and-arrears/", title: "Interest and arrears", text: "What the revival amount is made of, the rate LIC is charging now, and how to get the exact quotation." },
+  { href: "/lic-policy-revival/medical-requirements/", title: "Health declaration and medical requirements", text: "Form 680, continued insurability, and when LIC asks for medical reports." },
+  { href: "/lic-policy-revival/surrender-value/", title: "Surrender value and paid-up value", text: "Guaranteed and special surrender value, the paid-up formula, and how to compare reviving with surrendering." },
+  { href: "/lic-policy-revival/bonuses/", title: "What happens to bonuses", text: "Vested bonuses, future participation in profits, and the final additional bonus." },
+  { href: "/lic-policy-revival/process-and-documents/", title: "Form, documents and process", text: "How revival is done at the branch or online through LIC's customer portal and MyLIC app." }
+];
+
+const SOURCES = [
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival definition 1.10, revival period 1.28 and 1.39, surrender and paid-up clauses 4(A)" },
+  { label: "IRDAI Master Circular on Life Insurance Products, 12 June 2024", url: "https://irdai.gov.in/documents/37343/991022/%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80+-+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE+%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A5%8B%E0%A4%82+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+_+Master+Circular+on+Life+Insurance+Products+-+English.pdf/56f5b93b-a7c6-30cf-1734-0537e2d8676d?download=true&t=1733233169949&version=1.0", note: "special surrender value, para 26.4" },
+  { label: "LIC Policy Conditions", url: "https://licindia.in/policy-conditions", note: "grace period, revivals, concessions for claims during the lapsed period" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival clause, 9.50% p.a. rate for 1 May 2026 to 30 April 2027, termination after the revival period" },
+  { label: "LIC New Endowment Plan policy document (UIN 512N277V03)", url: "https://licindia.in/documents/20121/1385382/Final+Policy+Document+_LIC%27s+New+Endowment+Plan.pdf/353630dd-dada-cd7e-d3cf-5792ee3cb807?t=1751638574726", note: "participation in profits, vested bonuses, paid-up policy" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <span class="text-slate-700">LIC Policy Revival</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        A lapsed LIC policy is not lost. LIC's policy documents and IRDAI's 2024 product rules set out a revival route:
+        pay the arrears with interest, satisfy LIC that you are still insurable, and do it inside the revival period.
+        This page explains how revival works today, with links to each part in detail. If you would rather have someone
+        check the numbers on your policy, call <a href="tel:+919986634506" class="text-blue-700 font-semibold underline">99866 34506</a>.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The short answer</p>
+        <ul class="list-disc pl-6 space-y-1 text-yellow-900">
+          <li><strong>How long you have:</strong> five consecutive complete years from the date of first unpaid premium (FUP) for a non-linked policy; three years for a linked (ULIP) policy.</li>
+          <li><strong>What you pay:</strong> all arrears of premium plus interest compounding half-yearly at the rate LIC fixes. LIC's current policy document for Jeevan Raksha states 9.50% p.a. for 1 May 2026 to 30 April 2027.</li>
+          <li><strong>Health:</strong> LIC has to be satisfied about continued insurability. It asks for a personal statement of health (Form 680) and may call for medical reports.</li>
+          <li><strong>If you do nothing:</strong> a policy that has acquired a surrender value continues as a paid-up policy; one that has not terminates after the revival period.</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What LIC's own wording says</h2>
+      <p>
+        LIC's policy conditions page says: if premiums are not paid within the days of grace, the policy lapses. A lapsed
+        policy can be revived as per the plan conditions on submission of proof of continued insurability to the
+        satisfaction of the Corporation and payment of all arrears of premiums together with interest at such rate as
+        fixed by the Corporation from time to time. LIC reserves the right to accept at original terms, accept with
+        modified terms, or decline revival.
+      </p>
+      <p>
+        LIC's current policy documents carry the same rule. The Jeevan Raksha policy document (UIN 512N368V01) says
+        revival takes effect on payment of all arrears of premium with interest compounding half-yearly at the rate
+        fixed by LIC, and on satisfaction of continued insurability. It adds that revival takes effect only after LIC
+        approves it and issues the revival receipt.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Revival, step by step</h2>
+      <ol class="list-decimal pl-6 space-y-3">
+        <li><strong>Find the date of first unpaid premium (FUP).</strong> It is the due date of the first premium you did not pay, and the revival period runs from it.</li>
+        <li><strong>Get a revival quotation.</strong> Ask the servicing branch for a revival quotation for your policy number; LIC's customer portal also shows the revival amount for lapsed policies where it is available. It sets out the arrears and interest for your policy.</li>
+        <li><strong>Complete the health declaration.</strong> LIC's Form 680 is the personal statement regarding health for revival of lapsed policies, on a medical or non-medical basis. If LIC asks for medical reports, the cost is borne by the life assured.</li>
+        <li><strong>Submit the request and pay.</strong> At the servicing branch, or online through LIC's customer portal or the MyLIC app where the policy is eligible for online revival.</li>
+        <li><strong>Keep the revival receipt.</strong> Revival takes effect only when LIC approves it and issues the revival receipt.</li>
+      </ol>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Read the detail for your case</h2>
+      <div class="not-prose grid gap-4 md:grid-cols-2 my-6">
+        {LINKS.map((l) => (
+          <a href={l.href} class="block rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-400 hover:shadow-sm transition">
+            <span class="block font-bold text-blue-900 mb-1">{l.title}</span>
+            <span class="block text-sm text-slate-600">{l.text}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Revive or surrender?</h2>
+      <p>
+        If the policy has acquired a surrender value, it is not void: it continues as a paid-up policy for a reduced sum
+        assured, with vested bonuses attached. Surrendering pays the higher of the guaranteed surrender value and the
+        special surrender value. Reviving costs the arrears and interest but restores the original cover and future
+        bonuses. The right answer depends on the numbers on your policy, so ask for both figures before deciding.
+        Our page on <a href="/lic-policy-revival/surrender-value/" class="text-blue-700 underline">surrender value and paid-up value</a>
+        sets out how each is worked out.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Revival campaigns</h2>
+      <p>
+        LIC runs special revival campaigns from time to time with a concession on the late fee. In its press release of
+        2 January 2026, LIC announced a campaign from 1 January to 2 March 2026 for individual lapsed policies: up to 30%
+        concession on the late fee for non-linked plans, capped at Rs 5,000, with a full waiver for micro insurance
+        plans, and no concession on medical or health requirements. Campaigns are time-bound and their terms change, so
+        check LIC's press release page or ask the branch whether one is running when you revive.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Lapsed LIC policy? Get the numbers before you pay"
+        text="Call 99866 34506 with your policy number and the date of the first unpaid premium. We will read the revival quotation with you, tell you the last date to revive, and explain what LIC will ask for."
+      />
+
+      <p class="text-sm text-slate-500">
+        Also read: <a href="/blog/lic-policy-revival-complete-guide-2026/" class="text-blue-700 underline">LIC Policy Revival: Complete Step-by-Step Guide</a> and
+        <a href="/blog/lic-lapsed-policy-revival-loan-interest-rate-2026/" class="text-blue-700 underline"> How to Revive a Lapsed LIC Policy: Interest Rates &amp; Loan Options</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>

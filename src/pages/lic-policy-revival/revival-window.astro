@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival Period: Five Years from First Unpaid Premium";
+const DESCRIPTION = "How long LIC gives to revive a lapsed policy: five complete years from the first unpaid premium, before maturity, and what happens when the window closes.";
+const KEYWORDS = "LIC policy revival period, LIC revival window, revive LIC policy after 5 years, first unpaid premium, LIC lapsed policy time limit";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/revival-window/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "How many years does LIC give to revive a lapsed policy?",
+    answer: "Five consecutive complete years from the date of first unpaid premium for a non-linked policy. IRDAI's Insurance Products Regulations, 2024 set this revival period, and LIC's current policy documents repeat it. For a linked (ULIP) policy the revival period is three consecutive complete years."
+  },
+  {
+    question: "Can a LIC policy be revived after 5 years?",
+    answer: "Not under the standard revival period. LIC's policy documents say a lapsed policy may be revived within the revival period and before the date of maturity. LIC's revival campaigns also state that policies can be revived within 5 years from the date of first unpaid premium, subject to the policy terms."
+  },
+  {
+    question: "Does the revival period run from the due date or the end of the grace period?",
+    answer: "From the date of first unpaid premium, which is the due date of the first premium that was not paid. The days of grace only decide when the policy lapses; they do not restart the revival clock."
+  },
+  {
+    question: "What happens if I do not revive within the revival period?",
+    answer: "If the policy had acquired a surrender value, it continues as a paid-up policy for a reduced sum assured with vested bonuses attached. If it had not acquired a surrender value, it terminates after the revival period; LIC's regular premium policy documents say nothing is payable in that case."
+  },
+  {
+    question: "Can I revive a policy after maturity?",
+    answer: "No. LIC's policy documents say a lapsed policy may be revived during the life time of the life assured, within the revival period and before the date of maturity."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clauses 1.28 and 1.39", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival period: five consecutive complete years for non-linked policies, three for linked policies" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival period and termination after it" },
+  { label: "LIC New Endowment Plan policy document (UIN 512N277V03)", url: "https://licindia.in/documents/20121/1385382/Final+Policy+Document+_LIC%27s+New+Endowment+Plan.pdf/353630dd-dada-cd7e-d3cf-5792ee3cb807?t=1751638574726", note: "definition of revival period" },
+  { label: "LIC Policy Conditions", url: "https://licindia.in/policy-conditions", note: "days of grace and revivals" },
+  { label: "LIC press release, 2 January 2026: Special Revival Campaign", url: "https://www.licindia.in/documents/d/guest/press-release-src-english-02012026", note: "policies can be revived within 5 years from the date of first unpaid premium" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Revival Period', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Revival Period</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        The revival period is the time LIC gives you to bring a lapsed policy back. For a non-linked LIC policy it is
+        five consecutive complete years from the date of first unpaid premium. Miss it and the policy cannot be revived
+        under the standard route. Here is how the clock works and how to check where your policy stands.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The rule in one line</p>
+        <p class="text-yellow-900">
+          Revival period for a non-linked LIC policy: <strong>five consecutive complete years from the date of first unpaid premium</strong>,
+          during the life time of the life assured and before the date of maturity. For a linked (ULIP) policy: <strong>three consecutive complete years</strong>.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Where the five-year period comes from</h2>
+      <p>
+        IRDAI's Insurance Products Regulations, 2024 define the revival period in Schedule I. Clause 1.39 sets it at
+        five consecutive complete years from the date of first unpaid premium for non-linked policies, and clause 1.28
+        sets three consecutive complete years for linked policies. LIC's policy documents for its current plans use the
+        same wording. The Jeevan Raksha policy document (UIN 512N368V01) says the revival period is "the period of five
+        consecutive complete years from the date of first unpaid premium, during which period the policyholder is
+        entitled to revive the policy which was discontinued due to the non payment of premium."
+      </p>
+      <p>
+        LIC's revival campaign press releases say the same: policies can be revived within 5 years from the date of the
+        first unpaid premium, subject to satisfying the policy terms and conditions.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">How to find your date of first unpaid premium</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>It is the due date of the first premium you did not pay</strong>, not the date the policy lapsed. The days of grace (one month, not less than 30 days, for yearly, half-yearly and quarterly modes; 15 days for monthly mode) only decide when the policy lapses. They do not restart the revival clock.</li>
+        <li><strong>Check your last premium receipt</strong> or the policy statement on LIC's customer portal. Add one premium period (a year, half year, quarter or month, as per your mode) to the last premium that was paid on time.</li>
+        <li><strong>Confirm with the servicing branch</strong> before paying anything. The branch records the date of first unpaid premium against your policy number.</li>
+      </ul>
+      <p>
+        As an example of the arithmetic: if the first unpaid premium was due on 10 March 2022, the five-year period ends
+        on 10 March 2027. Ask the branch to confirm the exact last date for your policy before you rely on it.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What happens when the revival period closes</h2>
+      <p>
+        It depends on whether your policy had acquired a surrender value before it lapsed.
+      </p>
+      <div class="overflow-x-auto my-6">
+        <table class="min-w-full border border-slate-200 text-sm">
+          <thead class="bg-blue-50">
+            <tr>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">Policy status</th>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">After the revival period</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Had acquired a surrender value</td>
+              <td class="p-3">It does not lapse by reason of non-payment. Under IRDAI's 2024 rules it continues as a paid-up policy for a reduced sum assured, with subsisting reversionary bonuses and guaranteed additions attached. It is not entitled to future profits.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Paid-up sum assured below Rs 2,500 (Rs 500 for micro insurance)</td>
+              <td class="p-3">LIC may terminate the policy after the revival period by paying the surrender value.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-slate-900">Had not acquired a surrender value</td>
+              <td class="p-3">The policy terminates. LIC's regular premium policy documents state that nothing is payable in that case.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Read more on <a href="/lic-policy-revival/surrender-value/" class="text-blue-700 underline">surrender value and paid-up value</a>
+        and on <a href="/lic-policy-revival/bonuses/" class="text-blue-700 underline">what happens to bonuses</a>.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">A note on older LIC guidance</h2>
+      <p>
+        LIC's older help page on policy servicing says that for plans issued after 1 January 2014 a policy can be
+        revived within two years from the date of first unpaid premium. That page predates the current policy documents.
+        LIC's current policy documents and IRDAI's 2024 rules state five years for non-linked policies. Your policy
+        document is the contract, and the servicing branch confirms the dates that apply to your policy number.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Check your last date to revive before it passes"
+        text="Call 99866 34506 with your policy number and your last premium receipt. We will work out the date of first unpaid premium and how much of the revival period is left."
+      />
+
+      <p class="text-sm text-slate-500">
+        Next: <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline">what revival costs</a> and
+        <a href="/lic-policy-revival/process-and-documents/" class="text-blue-700 underline"> the form and documents</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>

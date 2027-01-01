@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import { LIC_AGENT_AREAS } from '../../data/lic-agent-areas';
+
+export function getStaticPaths() {
+  return LIC_AGENT_AREAS.map((area) => ({
+    params: { area: area.slug },
+    props: { area }
+  }));
+}
+
+const { area } = Astro.props;
+const CANONICAL_URL = `https://insurancesupport.online/lic-agent/${area.slug}/`;
+const PUBLISH_DATE = "2027-01-01";
+
+const LOCAL_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": ["InsuranceAgency", "LocalBusiness"],
+  "@id": `${CANONICAL_URL}#office`,
+  "name": "Insurance Support",
+  "description": area.description,
+  "url": CANONICAL_URL,
+  "telephone": "+919986634506",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Bahubali Nagar, Jalahalli",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560013",
+    "addressCountry": "IN"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 13.0159, "longitude": 77.5522 },
+  "areaServed": [area.name, ...area.nearby].map((n) => ({ "@type": "Place", "name": n })),
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "IRDAI Insurance Advisor Registration",
+    "recognizedBy": { "@type": "Organization", "name": "IRDAI", "url": "https://www.irdai.gov.in/" },
+    "identifier": "0149161D"
+  }
+};
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": area.title,
+  "description": area.description,
+  "url": CANONICAL_URL,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": PUBLISH_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" }
+};
+---
+
+<BaseLayout title={area.title} description={area.description} canonical={CANONICAL_URL} pageType="location" dateModified={PUBLISH_DATE} skipGlobalLocationSchema={true}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Agent', url: 'https://insurancesupport.online/lic-agent/' },
+    { label: area.name, url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(LOCAL_JSON_LD)} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={area.faqs} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-agent/" class="hover:text-blue-600">LIC Agent</a> / <span class="text-slate-700">{area.name}</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">LIC Agent in {area.name}, Bengaluru</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      {area.intro.map((p) => <p class="text-lg leading-relaxed">{p}</p>)}
+
+      <div class="not-prose my-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-1">Call the office</p>
+        <a href="tel:+919986634506" class="block text-3xl md:text-4xl font-extrabold text-blue-900 hover:underline">+91 99866 34506</a>
+        <p class="text-slate-600 mt-2">Monday to Saturday. Office: Bahubali Nagar, Jalahalli, Bengaluru, Karnataka 560013, near BEL Circle.</p>
+        <div class="flex flex-col sm:flex-row gap-3 mt-4">
+          <a href="tel:+919986634506" class="inline-flex items-center justify-center rounded-lg bg-blue-700 text-white font-bold px-6 py-3 hover:bg-blue-800">Call 99866 34506</a>
+          <a href="https://wa.me/919986634506?text=Hi%20Hari%20Kotian%2C%20I%20need%20help%20with%20a%20LIC%20policy%20in%20BENGALURU." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg bg-green-500 text-white font-bold px-6 py-3 hover:bg-green-600">WhatsApp</a>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What we help with</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>LIC policy revival and lapsed policy reinstatement</strong> - checking the revival quotation, the last date to revive, and the Form 680 health declaration. Start with the <a href="/lic-policy-revival/" class="text-blue-700 underline">LIC policy revival guide</a>.</li>
+        <li><strong>LIC maturity and death claim paperwork</strong> - what the branch asks for and how to follow up.</li>
+        <li><strong>Policy review</strong> - checking nomination, sum assured and what the policy actually pays.</li>
+        <li><strong>Surrender or revive</strong> - putting the revival cost beside the surrender value before you decide. See <a href="/lic-policy-revival/surrender-value/" class="text-blue-700 underline">surrender value and paid-up value</a>.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">If your LIC policy has lapsed</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>The revival period is five consecutive complete years from the date of first unpaid premium for a non-linked policy, and three years for a linked policy.</li>
+        <li>Revival costs all arrears of premium plus interest compounding half-yearly at the rate LIC fixes.</li>
+        <li>LIC has to be satisfied about continued insurability, using Form 680 and, where needed, medical reports.</li>
+        <li>If the policy is not revived, a policy that has acquired a surrender value continues as a paid-up policy.</li>
+      </ul>
+      <p>
+        Read the detail: <a href="/lic-policy-revival/revival-window/" class="text-blue-700 underline">revival period</a>,
+        <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline"> interest and arrears</a>,
+        <a href="/lic-policy-revival/medical-requirements/" class="text-blue-700 underline"> medical requirements</a> and
+        <a href="/lic-policy-revival/process-and-documents/" class="text-blue-700 underline"> the form and process</a>.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What to tell us on the call</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Your policy number and the plan name.</li>
+        <li>The date of the first unpaid premium, if you know it.</li>
+        <li>Whether you have received a revival quotation or a lapse notice.</li>
+        <li>Whether you want to revive the policy or compare it with surrender.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Areas around {area.name}</h2>
+      <p>People call this office from {area.name} and nearby: {area.nearby.join(', ')}.</p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {area.faqs.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Speak to Hari Kotian about your LIC policy"
+        text="Call 99866 34506 with your policy number. If the policy has lapsed, we will check the revival quotation, the last date to revive and what LIC will ask for."
+      />
+
+      <p class="text-sm text-slate-500">
+        Other areas: {LIC_AGENT_AREAS.filter((a) => a.slug !== area.slug).map((a) => (
+          <span><a href={`/lic-agent/${a.slug}/`} class="text-blue-700 underline">{a.name}</a> </span>
+        ))}
+      </p>
+    </div>
+  </main>
+</BaseLayout>

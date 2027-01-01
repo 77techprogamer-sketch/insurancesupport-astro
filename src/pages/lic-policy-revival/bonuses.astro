@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Lapse and Bonuses: What Happens on Revival";
+const DESCRIPTION = "What happens to LIC bonuses when a policy lapses and is revived: vested bonuses, future profits, final additional bonus, and paid-up policies.";
+const KEYWORDS = "LIC policy revival bonus, LIC lapsed policy bonus, LIC vested bonus, LIC final additional bonus revival, LIC bonus after revival";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/bonuses/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Do I lose my LIC bonuses when the policy lapses?",
+    answer: "No. Simple reversionary bonuses already declared and vested remain attached to the policy, including when it continues as a paid-up policy. What stops is future participation in profits while the policy is not in force."
+  },
+  {
+    question: "Do bonuses accrue during the lapse period?",
+    answer: "No. LIC's policy document says that if premiums are not duly paid the policy ceases to participate in future profits, whether or not it has acquired paid-up value. So no bonus is added for the period the policy was not in force."
+  },
+  {
+    question: "Are bonuses restored when a lapsed LIC policy is revived?",
+    answer: "Revival restores the policy with all the benefits mentioned in the policy document. Bonuses that had already been declared and attached before the lapse are vested and remain part of the policy. Future bonuses depend on the policy being in force again."
+  },
+  {
+    question: "Is the final additional bonus payable on a paid-up policy?",
+    answer: "LIC's New Endowment Plan policy document says the final additional bonus (terminal bonus) is not payable under paid-up policies. It may be declared in the year a policy becomes a claim by death or maturity, on the terms LIC declares."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "LIC New Endowment Plan policy document (UIN 512N277V03)", url: "https://licindia.in/documents/20121/1385382/Final+Policy+Document+_LIC%27s+New+Endowment+Plan.pdf/353630dd-dada-cd7e-d3cf-5792ee3cb807?t=1751638574726", note: "participation in profits, vested bonus, paid-up policy, final additional bonus" },
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clause 1.10", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival restores the policy with all the benefits mentioned in the policy document" },
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clause 4(A)(a)(6)", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "paid-up policy keeps subsisting reversionary bonuses and guaranteed additions" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival clause and continued insurability" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Bonuses', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Bonuses</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        For a with-profit LIC policy, the bonus is often the largest part of what the policy pays at maturity. If the
+        policy lapses, the question is what happens to the bonus already declared and whether revival brings it back.
+        LIC's policy documents answer both.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The short answer</p>
+        <ul class="list-disc pl-6 space-y-1 text-yellow-900">
+          <li><strong>Bonuses already declared stay attached.</strong> Once declared, simple reversionary bonuses form part of the guaranteed benefits and remain attached to a paid-up policy.</li>
+          <li><strong>No bonus accrues while the policy is not in force.</strong> The policy ceases to participate in future profits when premiums are not paid.</li>
+          <li><strong>Revival restores the policy with all the benefits in the policy document.</strong> Future bonuses depend on the policy being in force again.</li>
+          <li><strong>Final additional bonus is not payable on a paid-up policy.</strong></li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What LIC's policy document says about participation in profits</h2>
+      <p>
+        LIC's New Endowment Plan policy document (UIN 512N277V03) says the policy participates in the profits of the
+        Corporation and is entitled to simple reversionary bonuses declared as per the Corporation's experience,
+        provided the policy is in force. It then states: "In case the premiums are not duly paid, the policy shall cease
+        to participate in future profits irrespective of whether or not the policy has acquired paid-up value."
+      </p>
+      <p>
+        Simple reversionary bonuses are declared annually at the end of each financial year. Once declared, they form
+        part of the guaranteed benefits of the plan on the terms and conditions declared by LIC. The document also
+        defines a vested bonus as the simple reversionary bonus already declared and remaining attached to the policy.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">When the policy continues as paid-up</h2>
+      <p>
+        If the policy has acquired a surrender value, it does not lapse completely: it continues as a paid-up policy
+        for a reduced sum assured. LIC's New Endowment Plan policy document says a paid-up policy is not entitled to
+        participate in future profits, but the vested simple reversionary bonuses, if any, remain attached to the
+        paid-up policy. The death benefit under a paid-up policy is the death paid-up sum assured along with vested
+        simple reversionary bonuses, and the maturity benefit is the maturity paid-up sum assured along with vested
+        simple reversionary bonuses.
+      </p>
+      <p>
+        The final additional bonus (terminal bonus) is different: LIC's policy document says it is not payable under
+        paid-up policies. It may be declared in the year when the policy results in a claim by death or maturity, at
+        the rates and on the terms LIC declares.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">When the policy is revived</h2>
+      <p>
+        IRDAI's definition of revival, repeated in LIC's policy documents, is restoration of the policy with all the
+        benefits mentioned in the policy document, on receipt of all premiums due and other charges or late fee during
+        the revival period. So when a lapsed policy is revived, the bonuses that had already been declared and attached
+        before the lapse remain part of the policy, and the policy is back in force for future bonuses.
+      </p>
+      <p>
+        There is no bonus for the period the policy was not in force, because the policy had ceased to participate in
+        profits during that time. The revival quotation shows the arrears and interest; the bonus position is shown on
+        your policy records at the branch.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Check your bonus and revival figures together"
+        text="Call 99866 34506 with your policy number. We will look at the bonuses attached to your policy, the revival quotation and what the policy pays if revived or left paid-up."
+      />
+
+      <p class="text-sm text-slate-500">
+        Also read: <a href="/lic-policy-revival/surrender-value/" class="text-blue-700 underline">surrender value and paid-up value</a> and
+        <a href="/lic-policy-revival/revival-window/" class="text-blue-700 underline"> the revival period</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>
