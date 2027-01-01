@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival in Bangalore: Help Reviving a Lapsed Policy";
+const DESCRIPTION = "Reviving a lapsed LIC policy in Bangalore: revival quotation check, last date to revive, Form 680 health declaration. Call Hari Kotian on 99866 34506.";
+const KEYWORDS = "LIC policy revival Bangalore, revive lapsed LIC policy Bangalore, LIC agent Bangalore, LIC revival quotation, LIC Form 680";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/bangalore/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Can I revive a lapsed LIC policy in Bangalore?",
+    answer: "Yes, if the policy is within its revival period of five consecutive complete years from the date of first unpaid premium (three years for a linked policy), before maturity and during the life assured's lifetime. LIC also has to be satisfied about continued insurability, and the arrears and interest have to be paid."
+  },
+  {
+    question: "My LIC policy was taken in another city. Can it be revived in Bangalore?",
+    answer: "LIC's policy conditions say the revival request is made to the branch office servicing the policy, and LIC's policy guidelines allow policy records to be transferred from one branch to another for servicing on request. Tell us where the policy is serviced and we will explain the route."
+  },
+  {
+    question: "What does LIC charge to revive a lapsed policy?",
+    answer: "All arrears of premium from the first unpaid premium plus interest compounding half-yearly at the rate LIC fixes. LIC's current Jeevan Raksha policy document states 9.50% p.a. compounding half-yearly for 1 May 2026 to 30 April 2027. The revival quotation for your policy is the exact amount."
+  },
+  {
+    question: "Can the revival be done online?",
+    answer: "Where the policy is eligible, LIC allows revival online through its customer portal and the MyLIC app, with a declaration of good health and Aadhaar-based KYC. If the policy is not eligible online, LIC asks the policyholder to contact the servicing branch."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clauses 1.10, 1.28 and 1.39", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival definition and revival period" },
+  { label: "LIC Policy Conditions", url: "https://licindia.in/policy-conditions", note: "revival request to the servicing branch, proof of continued insurability, cost of medical reports" },
+  { label: "LIC Policy Guidelines for Policyholders", url: "https://licindia.in/policy-guidelines-helpline", note: "revival request to the branch servicing the policy; transfer of policy records between branches on request" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival clause, 9.50% p.a. rate for 1 May 2026 to 30 April 2027" },
+  { label: "LIC press release, 15 April 2026: MyLIC app", url: "https://web.licindia.in/documents/d/guest/press-release-launch-of-my-lic-app-15-04-2026-english", note: "revive lapsed policies online" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Bangalore', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Bangalore</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        If your LIC policy has lapsed and you are in Bangalore, call Hari Kotian on 99866 34506. Insurance Support
+        helps LIC policyholders across the city check the revival quotation, the last date to revive, and what LIC will
+        ask for before they pay anything.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The short answer for Bangalore policyholders</p>
+        <ul class="list-disc pl-6 space-y-1 text-yellow-900">
+          <li><strong>How long you have:</strong> five consecutive complete years from the date of first unpaid premium (three years for a linked policy), before maturity.</li>
+          <li><strong>What you pay:</strong> all arrears of premium plus interest compounding half-yearly at LIC's rate; 9.50% p.a. for 1 May 2026 to 30 April 2027 under LIC's current Jeevan Raksha policy document.</li>
+          <li><strong>Health:</strong> LIC has to be satisfied about continued insurability, using Form 680 and medical reports where it asks for them.</li>
+          <li><strong>Where:</strong> the branch servicing your policy, or online through LIC's customer portal or the MyLIC app where the policy is eligible.</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">How we help in Bangalore</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Read the revival quotation with you: the arrears, the interest and how they were worked out.</li>
+        <li>Work out the date of first unpaid premium and how much of the revival period is left.</li>
+        <li>Explain the Form 680 personal statement of health and what LIC is likely to ask for.</li>
+        <li>Put the revival cost beside the surrender value and paid-up value before you decide.</li>
+        <li>Tell you what to take to the branch servicing your policy, or how the online route works.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">If the policy was taken outside Bangalore</h2>
+      <p>
+        Many people in Bangalore hold LIC policies taken in another city. LIC's policy conditions say the revival
+        request is made to the branch office servicing the policy, and LIC's policy guidelines allow policy records to
+        be transferred from one branch to another for servicing on request. Tell us where your policy is serviced when
+        you call and we will explain the route.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">The revival rules, in detail</h2>
+      <p>
+        The full rules are on the pages of this guide:
+        <a href="/lic-policy-revival/revival-window/" class="text-blue-700 underline">the revival period</a>,
+        <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline"> interest and arrears</a>,
+        <a href="/lic-policy-revival/medical-requirements/" class="text-blue-700 underline"> medical requirements</a>,
+        <a href="/lic-policy-revival/surrender-value/" class="text-blue-700 underline"> surrender and paid-up value</a>,
+        <a href="/lic-policy-revival/bonuses/" class="text-blue-700 underline"> bonuses</a> and
+        <a href="/lic-policy-revival/process-and-documents/" class="text-blue-700 underline"> the form and process</a>.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Lapsed LIC policy in Bangalore? Get the numbers first"
+        text="Call 99866 34506 with your policy number and the date of the first unpaid premium. We will read the revival quotation with you and tell you the last date to revive."
+      />
+
+      <p class="text-sm text-slate-500">
+        Looking for a LIC agent in Bangalore? See <a href="/lic-agent-bangalore/" class="text-blue-700 underline">LIC Agent in Bangalore</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>
