@@ -1,0 +1,23 @@
+---
+interface SourceItem {
+  label: string;
+  url: string;
+  note?: string;
+}
+interface Props {
+  items: SourceItem[];
+}
+const { items } = Astro.props;
+---
+
+<section class="not-prose mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5">
+  <h2 class="text-base font-bold text-slate-900 mb-2">Sources checked for this page</h2>
+  <ul class="list-disc pl-5 space-y-1 text-sm text-slate-600">
+    {items.map((s) => (
+      <li>
+        <a href={s.url} class="text-blue-700 underline" target="_blank" rel="noopener noreferrer">{s.label}</a>{s.note ? ` - ${s.note}` : ''}
+      </li>
+    ))}
+  </ul>
+  <p class="text-xs text-slate-500 mt-3">Checked on 1 January 2027. Your policy document and the revival quotation issued for your policy are the final word on your case.</p>
+</section>

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival Medical Requirements and Health Declaration";
+const DESCRIPTION = "What LIC asks before reviving a lapsed policy: continued insurability, Form 680 personal statement of health, medical reports, who pays, and when LIC can decline.";
+const KEYWORDS = "LIC policy revival medical test, LIC revival health declaration, LIC Form 680, LIC revival medical requirements, continued insurability";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/medical-requirements/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Is a medical test mandatory to revive a LIC policy?",
+    answer: "Not in every case. LIC's policy conditions say revival depends on proof of continued insurability to the satisfaction of the Corporation. LIC decides under its underwriting policy, using the personal statement of health on Form 680 and, where it considers it necessary, medical reports. There is no fixed threshold published by LIC that applies to every policy."
+  },
+  {
+    question: "What is LIC Form 680?",
+    answer: "Form 680 is LIC's Personal Statement Regarding Health for Revival of Lapsed Policies, on both medical and non-medical basis. It asks about your health since the policy was issued and is the declaration LIC uses to assess continued insurability."
+  },
+  {
+    question: "Who pays for the medical reports required for LIC revival?",
+    answer: "The life assured. LIC's policy conditions state that the cost of medical reports, including special reports, required for the purpose of revival of the policy shall be borne by the life assured."
+  },
+  {
+    question: "Can LIC refuse to revive a lapsed policy?",
+    answer: "Yes. LIC's policy conditions say the Corporation reserves the right to accept at original terms, accept with modified terms, or decline revival of a discontinued policy. Revival takes effect only after LIC approves it and issues the revival receipt."
+  },
+  {
+    question: "Can I revive a LIC policy online without a medical?",
+    answer: "LIC's customer portal and the MyLIC app allow eligible lapsed policies to be revived online, using a declaration of good health and Aadhaar-based KYC. If the policy is not eligible for online revival, LIC asks the policyholder to contact the servicing branch, which may call for medical reports."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "LIC Policy Conditions (Revivals)", url: "https://licindia.in/policy-conditions", note: "proof of continued insurability, LIC's right to accept, modify or decline, cost of medical reports borne by the life assured" },
+  { label: "LIC Form 680: Personal Statement Regarding Health (Revival of Lapsed Policies on both Medical & Non-Medical basis)", url: "https://www.licindia.in/documents/d/guest/dgh-680", note: "the health declaration form" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "continued insurability and the revival clause" },
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clause 1.10", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "revival on being satisfied as to continued insurability" },
+  { label: "LIC circular CO/CRM/PS/1336/23 dated 23 May 2023: online revival", url: "https://liafi.co.in/wp-content/uploads/2024/07/Online_Revival_circular-1336-1DT%2023052023.pdf", note: "online revival on declaration of good health; policies not eligible are sent to the branch" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Medical Requirements', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Medical Requirements</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        To revive a lapsed LIC policy, paying the arrears is not enough. LIC also has to be satisfied that you are
+        still insurable. That is what the health declaration and, in some cases, a medical examination are for. Here is
+        what LIC's rules say about it.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The rule in one line</p>
+        <p class="text-yellow-900">
+          Revival depends on proof of <strong>continued insurability to the satisfaction of LIC</strong>. LIC asks for a
+          personal statement of health on <strong>Form 680</strong> and may call for medical reports. The cost of those
+          reports is borne by the life assured. LIC may accept at original terms, accept with modified terms, or decline.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What LIC's policy conditions say</h2>
+      <p>
+        LIC's policy conditions page sets out the revival rule: a lapsed policy can be revived as per the plan
+        conditions on submission of proof of continued insurability to the satisfaction of the Corporation and payment
+        of all arrears of premiums together with interest. It adds two points that matter:
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>LIC reserves the right to accept at original terms, accept with modified terms, or decline revival of a discontinued policy.</li>
+        <li>The cost of medical reports, including special reports, if any, required for the purpose of revival is borne by the life assured.</li>
+      </ul>
+      <p>
+        IRDAI's definition of revival in the Insurance Products Regulations, 2024 carries the same condition: the
+        insurer must be satisfied as to the continued insurability of the insured on the basis of the information,
+        documents and reports furnished by the policyholder, in accordance with its board approved underwriting policy.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Form 680: the personal statement of health</h2>
+      <p>
+        LIC's Form 680 is titled Personal Statement Regarding Health (Revival of Lapsed Policies on both Medical &amp;
+        Non-Medical basis). It is the declaration LIC uses for revival, whether the case is treated on a medical or a
+        non-medical basis. It asks about your health and medical history since the policy was issued. Answer it fully
+        and accurately: a wrong or incomplete statement can put the revival at risk.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">When LIC asks for medical reports</h2>
+      <p>
+        LIC does not publish a single sum assured or age limit that applies to every revival. The branch and LIC's
+        underwriting decide under the Corporation's underwriting policy, looking at the plan, the sum assured, your age,
+        how long the policy was lapsed and what the health declaration says. In some cases the policy is revived on the
+        health declaration alone; in others LIC calls for a medical examination or special reports. If you are unsure
+        what your policy will need, ask the servicing branch or call us before you submit the request.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Reviving online or at the branch</h2>
+      <p>
+        LIC allows eligible lapsed policies to be revived online through its customer portal and, since April 2026, the
+        MyLIC app. The online route uses a declaration of good health and Aadhaar-based KYC. Where a policy is not
+        eligible for online revival, LIC's process asks the policyholder to contact the servicing branch, which can call
+        for medical reports. LIC's online revival circular of 23 May 2023 sets out the same split.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Not sure whether your policy will need a medical?"
+        text="Call 99866 34506 with your policy number, plan name and the year it lapsed. We will tell you what the health declaration asks and what LIC is likely to want before you file the request."
+      />
+
+      <p class="text-sm text-slate-500">
+        Next: <a href="/lic-policy-revival/process-and-documents/" class="text-blue-700 underline">the form, documents and process</a> and
+        <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline"> what revival costs</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>

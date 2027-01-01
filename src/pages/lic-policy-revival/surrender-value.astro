@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "Lapsed LIC Policy Surrender Value: GSV, SSV and Paid-Up";
+const DESCRIPTION = "What a lapsed LIC policy is worth: guaranteed and special surrender value, the paid-up value formula, and how to compare reviving with surrendering.";
+const KEYWORDS = "LIC lapsed policy surrender value, LIC guaranteed surrender value, LIC special surrender value, LIC paid up value, surrender or revive LIC policy";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/surrender-value/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Does a lapsed LIC policy lose its surrender value?",
+    answer: "No. Under IRDAI's Insurance Products Regulations, 2024, a policy that has acquired a surrender value does not lapse by reason of non-payment of further premiums. It continues in force as a paid-up policy for a reduced sum assured, with subsisting reversionary bonuses attached."
+  },
+  {
+    question: "What is the guaranteed surrender value of a LIC policy?",
+    answer: "For a non-linked policy other than single premium, the guaranteed surrender value is acquired after at least two consecutive years' premiums. IRDAI's 2024 rules set it at 30% of total premiums paid less survival benefits already paid if surrendered in year 2, 35% in year 3, 50% between years 4 and 7, and at least 90% in the last two years, plus the surrender value of subsisting bonuses and guaranteed additions."
+  },
+  {
+    question: "What is the special surrender value?",
+    answer: "It is the value worked out under IRDAI's rules and is at least equal to the expected present value of the paid-up sum assured and paid-up future benefits. It becomes payable after completion of the first policy year provided one full year's premium has been received. The surrender value paid is the higher of the guaranteed surrender value and the special surrender value."
+  },
+  {
+    question: "How is the paid-up value of a LIC policy calculated?",
+    answer: "The paid-up sum assured is the sum assured multiplied by the ratio of the period for which premiums have already been paid to the maximum period for which premiums were originally payable. Subsisting reversionary bonuses and guaranteed additions are added to it."
+  },
+  {
+    question: "Should I revive or surrender a lapsed LIC policy?",
+    answer: "It depends on the numbers on your policy. Compare the revival cost (arrears plus interest) with the surrender value you would receive, the years left to maturity, the bonuses already attached, and whether you can still get equivalent cover. Ask for both figures before deciding."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "IRDAI (Insurance Products) Regulations, 2024, Schedule I, clause 4(A)(a)", url: "https://irdai.gov.in/documents/37343/366405/IRDAI%2B%28Insurance%2BProducts%29%2BRegulations%2C%2B2024.pdf/eb55db8a-a617-d492-b313-f13cfb11afeb?download=true&t=1712316643104&version=1.2", note: "guaranteed surrender value, special surrender value, paid-up value" },
+  { label: "IRDAI Master Circular on Life Insurance Products, 12 June 2024, para 26.4", url: "https://irdai.gov.in/documents/37343/991022/%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80+-+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE+%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A5%8B%E0%A4%82+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+_+Master+Circular+on+Life+Insurance+Products+-+English.pdf/56f5b93b-a7c6-30cf-1734-0537e2d8676d?download=true&t=1733233169949&version=1.0", note: "when the special surrender value becomes payable" },
+  { label: "LIC Policy Conditions", url: "https://licindia.in/policy-conditions", note: "guaranteed surrender value, non-forfeiture regulations, policy loans" },
+  { label: "LIC New Endowment Plan policy document (UIN 512N277V03)", url: "https://licindia.in/documents/20121/1385382/Final+Policy+Document+_LIC%27s+New+Endowment+Plan.pdf/353630dd-dada-cd7e-d3cf-5792ee3cb807?t=1751638574726", note: "paid-up policy wording and vested bonuses" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Surrender Value', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Surrender Value</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        A lapsed LIC policy that has acquired a surrender value is not void. Under IRDAI's 2024 rules it continues as a
+        paid-up policy, and you can either revive it or surrender it for value. This page sets out how the guaranteed
+        surrender value, the special surrender value and the paid-up value are worked out.
+      </p>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-5 rounded-r-lg">
+        <p class="font-bold text-yellow-900 mb-2">The rule in one line</p>
+        <p class="text-yellow-900">
+          A policy that has acquired a surrender value <strong>does not lapse completely</strong>: it continues as a
+          paid-up policy with vested bonuses attached. If surrendered, LIC pays the <strong>higher of the guaranteed
+          surrender value and the special surrender value</strong>.
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Guaranteed surrender value (GSV)</h2>
+      <p>
+        For a non-linked LIC policy other than single premium, the guaranteed surrender value is acquired after at
+        least two consecutive years' premiums. IRDAI's Insurance Products Regulations, 2024 set the minimum at:
+      </p>
+      <div class="overflow-x-auto my-6">
+        <table class="min-w-full border border-slate-200 text-sm">
+          <thead class="bg-blue-50">
+            <tr>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">When surrendered</th>
+              <th class="p-3 text-left border-b border-slate-200 font-semibold">Minimum guaranteed surrender value</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="p-3">During the second policy year</td><td class="p-3">30% of total premiums paid, less any survival benefits already paid</td></tr>
+            <tr><td class="p-3">During the third policy year</td><td class="p-3">35% of total premiums paid, less survival benefits already paid</td></tr>
+            <tr><td class="p-3">Between the fourth and seventh policy year</td><td class="p-3">50% of total premiums paid, less survival benefits already paid</td></tr>
+            <tr><td class="p-3">During the last two policy years</td><td class="p-3">90% of total premiums paid, less survival benefits already paid</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The surrender value of any subsisting bonus and any accrued guaranteed additions is added to the guaranteed
+        surrender value. For single premium policies the minimum is 75% within the third policy year and 90% from the
+        fourth policy year, on the same basis.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Special surrender value (SSV)</h2>
+      <p>
+        The special surrender value is worked out under IRDAI's rules and must be at least equal to the expected
+        present value of the paid-up sum assured and paid-up future benefits. IRDAI's master circular says it becomes
+        payable after completion of the first policy year provided one full year's premium has been received. The
+        surrender value LIC pays is the higher of the guaranteed surrender value and the special surrender value.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Paid-up value</h2>
+      <p>
+        If premiums stop after the policy has acquired a surrender value, the policy continues as a paid-up policy. Its
+        paid-up sum assured is the sum assured multiplied by the ratio of the period for which premiums have already
+        been paid to the maximum period for which premiums were originally payable. Subsisting reversionary bonuses and
+        guaranteed additions are added to it. A paid-up policy does not share in future profits, but vested bonuses
+        stay attached.
+      </p>
+      <p>
+        There is a small-policy exception: if the paid-up sum assured (excluding bonuses) is less than Rs 2,500, or
+        Rs 500 for micro insurance, or takes the form of an annuity below Rs 250 a month, LIC may terminate the policy
+        after the revival period by paying the surrender value.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Older policies</h2>
+      <p>
+        LIC's policy conditions page states the older rule: after payment of premiums for at least three years, the
+        surrender value allowed is 30% of the total premiums paid excluding premiums for the first year and all extra
+        premiums. Policies issued under earlier rules follow the terms printed in their own policy bond. Check the bond
+        and the surrender quotation for your policy.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Revive or surrender?</h2>
+      <p>
+        Compare the revival cost (arrears plus interest) with the surrender value you would actually receive, the years
+        left to maturity, the bonuses already attached, and whether you can still get equivalent cover. Also check
+        whether a policy loan is available: LIC's policy conditions allow a loan of up to 90% of the surrender value
+        (85% for paid-up policies) including the cash value of bonus, subject to the plan's terms. Our
+        <a href="/lic-policy-revival/" class="text-blue-700 underline">revival guide</a> explains the revival route.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Want both figures: revival cost and surrender value?"
+        text="Call 99866 34506 with your policy number. We will help you get the revival quotation and the surrender value, and put the two side by side before you decide."
+      />
+
+      <p class="text-sm text-slate-500">
+        Also read: <a href="/lic-policy-revival/bonuses/" class="text-blue-700 underline">what happens to bonuses</a> and
+        <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline"> what revival costs</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>

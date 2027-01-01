@@ -1,0 +1,29 @@
+---
+interface Props {
+  heading?: string;
+  text?: string;
+  waText?: string;
+}
+const {
+  heading = "Talk to Hari Kotian before you pay anything",
+  text = "Call with your policy number and the date of the first unpaid premium. We will check what LIC's revival quotation shows, the last date to revive, and whether a health declaration or medical report will be asked for.",
+  waText = "Hi Hari Kotian, my LIC policy has lapsed. I need help with revival.",
+} = Astro.props;
+const telHref = "tel:+919986634506";
+const waHref = `https://wa.me/919986634506?text=${encodeURIComponent(waText)}`;
+---
+
+<section class="not-prose my-10 rounded-2xl bg-gradient-to-r from-blue-700 to-indigo-700 text-white p-6 md:p-8">
+  <p class="text-sm uppercase tracking-wide text-blue-200 font-semibold">Insurance Support, Jalahalli</p>
+  <h2 class="text-2xl md:text-3xl font-extrabold mt-2 mb-3">{heading}</h2>
+  <p class="text-blue-100 leading-relaxed mb-5">{text}</p>
+  <div class="flex flex-col sm:flex-row gap-3">
+    <a href={telHref} class="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-blue-900 font-extrabold text-lg px-6 py-4 hover:bg-blue-50">
+      Call 99866 34506
+    </a>
+    <a href={waHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-6 py-4">
+      WhatsApp 99866 34506
+    </a>
+  </div>
+  <p class="text-sm text-blue-200 mt-4">Monday to Saturday. Office: Bahubali Nagar, Jalahalli, Bengaluru 560013, near BEL Circle. IRDAI Reg. No. 0149161D.</p>
+</section>

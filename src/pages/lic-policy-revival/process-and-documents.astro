@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbJsonLd from '../../components/BreadcrumbJsonLd.astro';
+import FAQPageJsonLd from '../../components/FAQPageJsonLd.astro';
+import LicCallCta from '../../components/LicCallCta.astro';
+import LicSources from '../../components/LicSources.astro';
+
+const TITLE = "LIC Policy Revival Form, Documents and Process";
+const DESCRIPTION = "How to revive a lapsed LIC policy: revival quotation, Form 680 health declaration, KYC, branch or online through the customer portal and MyLIC app, and the revival receipt.";
+const KEYWORDS = "LIC policy revival form, LIC revival documents, LIC policy revival process, LIC Form 680, LIC online revival, MyLIC revive lapsed policy";
+const CANONICAL_URL = "https://insurancesupport.online/lic-policy-revival/process-and-documents/";
+const PUBLISH_DATE = "2027-01-01";
+const MODIFIED_DATE = "2027-01-01";
+
+const FAQS = [
+  {
+    question: "Which form is used for LIC policy revival?",
+    answer: "LIC's Form 680 is the Personal Statement Regarding Health for revival of lapsed policies, used on both medical and non-medical basis. Along with it, LIC asks for the revival request, KYC documents and, where required, medical reports."
+  },
+  {
+    question: "Can I revive a lapsed LIC policy online?",
+    answer: "Yes, if the policy is eligible. LIC's customer portal and the MyLIC app allow eligible lapsed policies to be revived online with a declaration of good health and Aadhaar-based KYC. Where a policy is not eligible online, LIC asks the policyholder to contact the servicing branch."
+  },
+  {
+    question: "Where do I submit a LIC revival request?",
+    answer: "At the branch office servicing your policy, or online through LIC's customer portal or MyLIC app where the policy is eligible. LIC's policy conditions say the request for revival may be made to the branch office servicing the policy."
+  },
+  {
+    question: "When is my LIC policy actually revived?",
+    answer: "Revival takes effect only after LIC approves it and issues the revival receipt. LIC's policy document says the revival of a discontinued policy shall take effect only after the same is approved, accepted and revival receipt is issued by the Corporation."
+  },
+  {
+    question: "What documents does LIC ask for revival?",
+    answer: "Expect your policy number and policy document, KYC (identity and address proof), the personal statement of health on Form 680, the revival quotation or request, and medical reports if LIC asks for them. The servicing branch confirms the exact list for your policy."
+  }
+];
+
+const ARTICLE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": TITLE,
+  "description": DESCRIPTION,
+  "datePublished": PUBLISH_DATE,
+  "dateModified": MODIFIED_DATE,
+  "author": { "@type": "Person", "name": "Hari Kotian", "url": "https://insurancesupport.online/about-hari-kotian/" },
+  "publisher": { "@type": "Organization", "name": "Insurance Support" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": CANONICAL_URL }
+};
+
+const SOURCES = [
+  { label: "LIC Policy Conditions (Revivals)", url: "https://licindia.in/policy-conditions", note: "revival request to the servicing branch, proof of continued insurability, cost of medical reports" },
+  { label: "LIC Policy Guidelines for Policyholders: Revival of Lapsed Policy", url: "https://licindia.in/policy-guidelines-helpline", note: "revival request to the branch office servicing the policy; KYC requirements" },
+  { label: "LIC Form 680: Personal Statement Regarding Health (Revival of Lapsed Policies)", url: "https://www.licindia.in/documents/d/guest/dgh-680", note: "health declaration form" },
+  { label: "LIC Jeevan Raksha policy document (UIN 512N368V01)", url: "https://licindia.in/documents/20121/1860074/Final_Policy+Document_LIC%27s+Jeevan+Raksha.pdf/493354b8-4cf9-70e2-0c9a-c953e296c0ce?t=1788330117225", note: "revival takes effect after approval and revival receipt" },
+  { label: "LIC press release, 15 April 2026: MyLIC app", url: "https://web.licindia.in/documents/d/guest/press-release-launch-of-my-lic-app-15-04-2026-english", note: "revive lapsed policies online" },
+  { label: "LIC circular CO/CRM/PS/1336/23 dated 23 May 2023: online revival", url: "https://liafi.co.in/wp-content/uploads/2024/07/Online_Revival_circular-1336-1DT%2023052023.pdf", note: "online revival on declaration of good health; ineligible policies go to the branch" },
+  { label: "IRDAI Master Circular on Life Insurance Products, 12 June 2024, paras 10 and 21", url: "https://irdai.gov.in/documents/37343/991022/%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80+-+%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE+%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%A6%E0%A5%8B%E0%A4%82+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+_+Master+Circular+on+Life+Insurance+Products+-+English.pdf/56f5b93b-a7c6-30cf-1734-0537e2d8676d?download=true&t=1733233169949&version=1.0", note: "contestability after revival and the suicide clause from the date of revival" }
+];
+---
+
+<BaseLayout title={TITLE} description={DESCRIPTION} keywords={KEYWORDS} canonical={CANONICAL_URL} pageType="blog-post" ogType="article" dateModified={MODIFIED_DATE}>
+  <BreadcrumbJsonLd items={[
+    { label: 'Home', url: 'https://insurancesupport.online' },
+    { label: 'LIC Policy Revival', url: 'https://insurancesupport.online/lic-policy-revival/' },
+    { label: 'Form, Documents and Process', url: CANONICAL_URL }
+  ]} />
+  <script type="application/ld+json" set:html={JSON.stringify(ARTICLE_JSON_LD)} />
+  <FAQPageJsonLd questions={FAQS} />
+
+  <main id="main" class="max-w-4xl mx-auto px-4 py-14">
+    <nav class="text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a> / <a href="/lic-policy-revival/" class="hover:text-blue-600">LIC Policy Revival</a> / <span class="text-slate-700">Form and Process</span>
+    </nav>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight">{TITLE}</h1>
+    <p class="text-sm text-slate-500 mb-8">
+      By <strong>Hari Kotian</strong>, who manages Insurance Support Team (IRDAI Reg. No. 0149161D) | Updated 1 January 2027
+    </p>
+
+    <div class="prose max-w-none text-slate-700 space-y-6">
+      <p class="text-lg leading-relaxed">
+        Once you know the policy is inside its revival period and you have the revival quotation, the paperwork is
+        straightforward. This page sets out the steps, the form LIC uses for the health declaration, and where the
+        request goes.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">The steps</h2>
+      <ol class="list-decimal pl-6 space-y-3">
+        <li><strong>Confirm the policy status and the date of first unpaid premium.</strong> Check the policy statement on LIC's customer portal or with the servicing branch.</li>
+        <li><strong>Get the revival quotation.</strong> It shows the arrears and interest for your policy number.</li>
+        <li><strong>Complete Form 680, the personal statement regarding health.</strong> LIC uses it for revival on both a medical and a non-medical basis. Answer every question fully.</li>
+        <li><strong>Submit the revival request.</strong> LIC's policy conditions say the request may be made to the branch office servicing the policy. Eligible policies can also be revived online through LIC's customer portal or the MyLIC app, using a declaration of good health and Aadhaar-based KYC.</li>
+        <li><strong>Provide KYC and any medical reports LIC asks for.</strong> LIC's policy guidelines list KYC requirements for revival. The cost of medical reports for revival is borne by the life assured.</li>
+        <li><strong>Pay the revival amount and collect the revival receipt.</strong> Revival takes effect only after LIC approves it and issues the revival receipt.</li>
+      </ol>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">What LIC asks for</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Policy number and policy document</strong> (the bond), or the policy details from LIC's records.</li>
+        <li><strong>KYC</strong>: identity and address proof, as required by LIC's policy guidelines.</li>
+        <li><strong>Form 680</strong>: personal statement regarding health for revival of lapsed policies.</li>
+        <li><strong>Medical reports</strong>, if LIC calls for them after the health declaration.</li>
+        <li><strong>The revival quotation or revival request</strong>, and payment of the arrears and interest.</li>
+      </ul>
+      <p>
+        The exact list can vary with the plan and the branch, so confirm it when you file the request.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Online or at the branch</h2>
+      <p>
+        LIC's online revival route covers eligible policies: the customer portal and the MyLIC app (launched 15 April
+        2026) include reviving lapsed policies online. LIC's circular of 23 May 2023 explains that where a policy is
+        not eligible for online revival on a declaration of good health, the portal tells the policyholder to contact
+        the servicing branch. In that case the branch handles the request and may call for medical reports.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">After revival</h2>
+      <p>
+        Two rules change on revival. IRDAI's master circular says a life policy cannot be contested on any ground after
+        three years from the date of revival (whichever is later of issue, commencement, revival or rider). And the
+        suicide clause runs for 12 months from the date of revival: if the life assured dies by suicide within that
+        period, the nominee gets at least 80% of the premiums paid or the surrender value, whichever is higher. Keep the
+        revival receipt with the policy document, and pay future premiums within the days of grace.
+      </p>
+
+      <h2 class="text-2xl font-bold text-blue-900 mt-10 mb-3">Frequently asked questions</h2>
+      <div class="space-y-3 not-prose">
+        {FAQS.map((item) => (
+          <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+            <summary class="p-5 cursor-pointer font-semibold text-slate-900 hover:bg-slate-50 list-none">{item.question}</summary>
+            <div class="px-5 pb-5"><p class="text-slate-600 leading-relaxed">{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <LicCallCta
+        heading="Need help filing the revival request?"
+        text="Call 99866 34506 with your policy number. We will go through the quotation, the Form 680 questions and what the branch will ask for before you go."
+      />
+
+      <p class="text-sm text-slate-500">
+        Also read: <a href="/lic-policy-revival/medical-requirements/" class="text-blue-700 underline">medical requirements</a> and
+        <a href="/lic-policy-revival/interest-and-arrears/" class="text-blue-700 underline"> interest and arrears</a>.
+      </p>
+    </div>
+
+    <LicSources items={SOURCES} />
+  </main>
+</BaseLayout>
